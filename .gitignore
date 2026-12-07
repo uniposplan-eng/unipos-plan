@@ -1,0 +1,28 @@
+# Dépendances et fichiers fabriqués
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+captures/
+*.log
+*.tsbuildinfo
+
+# Sécurité : jamais de données de clients dans le dépôt.
+# Les fichiers Trikker et les PDF de dossiers restent dans C:\ProjetRGIE\exemples (privé).
+# Un fichier de test anonymisé pourra être autorisé explicitement, par ex. : !tests/fixtures/*.trik
+*.trik
+exemples/
+# Exemples des guides (maisons inventées, sans données de clients) : gardés dans Git.
+!src/guides/exemples/
+
+# Éditeurs et système
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Réglages locaux de Claude Code
+.claude/
+.githooks/dernier-controle.txt

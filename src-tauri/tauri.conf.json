@@ -1,0 +1,81 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "UniPos Plan",
+  "version": "1.0.37",
+  "identifier": "be.uniposplan.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "UniPos Plan",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
+        "maximized": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost ws://localhost:1420 https://api.github.com",
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Randy Billa",
+    "copyright": "© 2026 Randy Billa – licence AGPL-3.0-or-later",
+    "category": "Productivity",
+    "shortDescription": "Schémas unifilaires et plans de position (RGIE belge)",
+    "longDescription": "Logiciel gratuit pour dessiner le schéma unifilaire et le plan de position d’une installation électrique selon le RGIE belge (Livre 1), en français, en néerlandais et en allemand, et pour imprimer le dossier complet en PDF.",
+    "licenseFile": "licence-installateur.txt",
+    "windows": {
+      "nsis": {
+        "installerHooks": "installateur-icones.nsh"
+      }
+    },
+    "android": {
+      "minSdkVersion": 26
+    },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "fileAssociations": [
+      {
+        "ext": ["unipos"],
+        "name": "Dossier UniPos Plan",
+        "description": "Dossier UniPos Plan",
+        "role": "Editor",
+        "mimeType": "application/x-unipos"
+      }
+    ],
+    "linux": {
+      "deb": {
+        "desktopTemplate": "linux/unipos-plan.desktop",
+        "files": {
+          "/usr/share/mime/packages/unipos-plan.xml": "linux/unipos-plan-mime.xml"
+        }
+      },
+      "rpm": {
+        "desktopTemplate": "linux/unipos-plan.desktop",
+        "files": {
+          "/usr/share/mime/packages/unipos-plan.xml": "linux/unipos-plan-mime.xml"
+        }
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEZDOEMyNTVCNzdDNTEyQzAKUldUQUVzVjNXeVdNL0xuMUpBM0gyMyt2UkpHYk1HVlQwdVM4d1hSbSthNVNiREIzY29qNWJyVkMK",
+      "endpoints": ["https://github.com/uniposplan-eng/unipos-plan/releases/latest/download/latest.json"],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

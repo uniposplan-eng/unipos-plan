@@ -1,0 +1,1048 @@
+{
+  "format": "unipos-plan",
+  "versionFormat": 2,
+  "infos": {
+    "client": {
+      "nom": "Voorbeeld: domotica op het situatieschema",
+      "adresse": {
+        "rue": "",
+        "numero": "",
+        "boite": "",
+        "codePostal": "",
+        "commune": "",
+        "pays": "België"
+      },
+      "telephone": "",
+      "gsm": "",
+      "email": "",
+      "numeroEntreprise": ""
+    },
+    "installation": {
+      "memeAdresse": true,
+      "adresse": {
+        "rue": "",
+        "numero": "",
+        "boite": "",
+        "codePostal": "",
+        "commune": "",
+        "pays": "België"
+      },
+      "ean": "",
+      "gestionnaireReseau": "",
+      "nature": "",
+      "epoque": ""
+    },
+    "installateur": {
+      "nom": "",
+      "adresse": {
+        "rue": "",
+        "numero": "",
+        "boite": "",
+        "codePostal": "",
+        "commune": "",
+        "pays": "België"
+      },
+      "telephone": "",
+      "gsm": "",
+      "email": "",
+      "qualite": "",
+      "tva": "",
+      "client": false
+    },
+    "organisme": {
+      "nom": "",
+      "adresse": {
+        "rue": "",
+        "numero": "",
+        "boite": "",
+        "codePostal": "",
+        "commune": "",
+        "pays": "België"
+      },
+      "telephone": "",
+      "gsm": "",
+      "email": ""
+    },
+    "reseau": {
+      "tension": "2 × 230 V ~ 50 Hz",
+      "schemaTerre": "TT",
+      "priseTerre": ""
+    },
+    "version": {
+      "numero": "1",
+      "date": "2026-10-30"
+    },
+    "journal": [],
+    "remarques": ""
+  },
+  "schema": {
+    "id": "843de031-af91-459b-8193-8bf9f99c2837",
+    "type": "origine",
+    "proprietes": {},
+    "enfants": [
+      {
+        "id": "d9f2a3a2-93c3-462b-9ca2-fef7b16917a8",
+        "type": "cable",
+        "proprietes": {
+          "typeCable": "XVB",
+          "classeFeu": "Cca",
+          "nbConducteurs": 4,
+          "terre": false,
+          "section": 10,
+          "pose": "souterraine",
+          "conduit": false,
+          "longueur": 0,
+          "peSepare": ""
+        },
+        "enfants": [
+          {
+            "id": "da1b1474-dd09-4b6a-afdc-90ca858ac08a",
+            "type": "compteur",
+            "proprietes": {
+              "texte": "kWh",
+              "courant": ""
+            },
+            "enfants": [
+              {
+                "id": "aa30f311-44f9-4b32-ae38-91d6215881bb",
+                "type": "cable",
+                "proprietes": {
+                  "typeCable": "XVB",
+                  "classeFeu": "Cca",
+                  "nbConducteurs": 2,
+                  "terre": false,
+                  "section": 10,
+                  "pose": "indeterminee",
+                  "conduit": false,
+                  "longueur": 0,
+                  "peSepare": ""
+                },
+                "enfants": [
+                  {
+                    "id": "86abf317-b1be-4b0c-9eea-ce1410d724b4",
+                    "type": "tableau",
+                    "proprietes": {
+                      "marque": "",
+                      "coffretSepare": false,
+                      "nomCoffret": ""
+                    },
+                    "enfants": [
+                      {
+                        "id": "03968d6f-4f4f-4074-a167-b6701171b33b",
+                        "type": "barrette-terre",
+                        "proprietes": {},
+                        "enfants": [
+                          {
+                            "id": "95d31be4-c7c3-4c75-90e1-e80d7ef13818",
+                            "type": "terre",
+                            "proprietes": {
+                              "resistance": ""
+                            },
+                            "enfants": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "96194739-a85c-42ad-b9b4-ff6c457c2069",
+                        "type": "differentiel",
+                        "proprietes": {
+                          "calibre": 40,
+                          "sensibilite": 300,
+                          "typeDiff": "A",
+                          "poles": 2,
+                          "courbe": "",
+                          "pouvoirCoupure": "",
+                          "selectif": false,
+                          "disjoncteur": false,
+                          "calibreDisjoncteur": "",
+                          "marquer": false,
+                          "repere": ""
+                        },
+                        "enfants": [
+                          {
+                            "id": "67ebb86a-e10f-46cc-aee2-08aa190c5c03",
+                            "type": "differentiel",
+                            "proprietes": {
+                              "calibre": 40,
+                              "sensibilite": 30,
+                              "typeDiff": "A",
+                              "poles": 2,
+                              "courbe": "",
+                              "pouvoirCoupure": "",
+                              "selectif": false,
+                              "disjoncteur": false,
+                              "calibreDisjoncteur": "",
+                              "marquer": false,
+                              "repere": ""
+                            },
+                            "enfants": [
+                              {
+                                "id": "75c93cf4-0007-4c5b-bae8-43db632f2cbc",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 10,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Domoticakaart"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "1db782f6-cd3e-4bfc-b4d5-3c99ec5f550d",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "XVB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 1.5,
+                                      "pose": "encastree",
+                                      "conduit": false,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "82a2f91c-2b6e-442a-a5db-6ff090b9fea0",
+                                        "type": "module",
+                                        "proprietes": {
+                                          "nom": "Domoticamodule",
+                                          "sorties": [],
+                                          "symboleEntree": "AC",
+                                          "symboleSorties": "aucun",
+                                          "commande": "Voeding van de kaart"
+                                        },
+                                        "enfants": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "ad29ac7f-f64f-4f54-8a53-985b25f000a7",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 10,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Voeding van de bus"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "1c8e27f7-a5ea-4f5d-bc53-e96de6ece14d",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "XVB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 1.5,
+                                      "pose": "encastree",
+                                      "conduit": false,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "cd4ab483-ba4c-4cb2-be42-e86b3cf9305e",
+                                        "type": "module",
+                                        "proprietes": {
+                                          "nom": "Voeding",
+                                          "sorties": [
+                                            "Bus"
+                                          ],
+                                          "symboleEntree": "AC",
+                                          "symboleSorties": "DC",
+                                          "commande": ""
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "210c817d-ae29-4ae0-8dee-7a4a4ef47a18",
+                                            "type": "cable",
+                                            "proprietes": {
+                                              "typeCable": "TGGF 1×4×0,8",
+                                              "classeFeu": "",
+                                              "nbConducteurs": "",
+                                              "terre": false,
+                                              "section": "",
+                                              "pose": "encastree",
+                                              "conduit": false,
+                                              "longueur": 0,
+                                              "peSepare": ""
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "0904f274-6cfd-4fab-a39f-69cee6ad4408",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 2,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Voordeur",
+                                                  "adresse": "X1, X5",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "b153dad5-e5dc-4c5f-b739-f53c7e9838a9",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Onderaan de trap",
+                                                  "adresse": "X1",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "56967161-f684-4237-8b7a-1509aacbb81c",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Living",
+                                                  "adresse": "X2",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "acef4c18-1501-4ce3-a445-e04fd4345a2b",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Eetkamer",
+                                                  "adresse": "X2",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "345bf502-b8d0-4001-bdac-c34d4c598818",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Keuken",
+                                                  "adresse": "X3",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "a11ec7ec-edb9-4633-bf54-3f28a3ac60f4",
+                                                "type": "detecteur-mouvement",
+                                                "proprietes": {
+                                                  "technologie": "",
+                                                  "adresse": "X4",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "7d6edd4a-457a-4333-93af-6764368c6e2e",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Terras",
+                                                  "adresse": "X5",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "c22f882a-e83b-4f7a-8130-5f611aa401d8",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 16,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Verlichting, uitgangen 1 tot 5"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "a0478f8d-f8a8-4f47-a022-215597b95964",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "XVB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 1.5,
+                                      "pose": "encastree",
+                                      "conduit": false,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "01c882cb-a4b5-495a-a244-a5fc5146c9d9",
+                                        "type": "module",
+                                        "proprietes": {
+                                          "nom": "Domoticamodule",
+                                          "sorties": [],
+                                          "symboleEntree": "aucun",
+                                          "symboleSorties": "aucun",
+                                          "commande": "Uitgangen 1 tot 5"
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "c444dbd8-5120-495a-9e40-6e5af3822117",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": false,
+                                              "nombre": 1,
+                                              "adresse": "X1",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": []
+                                          },
+                                          {
+                                            "id": "b7609bc1-96ec-453b-8667-c3da231eb822",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": false,
+                                              "nombre": 2,
+                                              "adresse": "X2",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": []
+                                          },
+                                          {
+                                            "id": "86a377ca-98ae-4ba8-8069-e3b7b79d1a92",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": false,
+                                              "nombre": 1,
+                                              "adresse": "X3",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": []
+                                          },
+                                          {
+                                            "id": "52665728-96b9-4bc3-bdb0-78259d36a5a0",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": false,
+                                              "nombre": 1,
+                                              "adresse": "X4",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": []
+                                          },
+                                          {
+                                            "id": "2aaffd15-e0bb-4a2a-bcab-1dade411dee1",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": true,
+                                              "nombre": 2,
+                                              "adresse": "X5",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "pages": [
+      {
+        "id": "01dbd08a-ef3d-4b65-86f2-28d389753077",
+        "titre": "Gelijkvloers",
+        "elements": [
+          {
+            "id": "e1",
+            "type": "mur",
+            "p1": {
+              "x": 0,
+              "y": 0
+            },
+            "p2": {
+              "x": 10000,
+              "y": 0
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "e2",
+            "type": "mur",
+            "p1": {
+              "x": 10000,
+              "y": 0
+            },
+            "p2": {
+              "x": 10000,
+              "y": 8000
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "e3",
+            "type": "mur",
+            "p1": {
+              "x": 10000,
+              "y": 8000
+            },
+            "p2": {
+              "x": 0,
+              "y": 8000
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "e4",
+            "type": "mur",
+            "p1": {
+              "x": 0,
+              "y": 8000
+            },
+            "p2": {
+              "x": 0,
+              "y": 0
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "e5",
+            "type": "mur",
+            "p1": {
+              "x": 4000,
+              "y": 0
+            },
+            "p2": {
+              "x": 4000,
+              "y": 8000
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "e6",
+            "type": "mur",
+            "p1": {
+              "x": 0,
+              "y": 4000
+            },
+            "p2": {
+              "x": 4000,
+              "y": 4000
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "e7",
+            "type": "mur",
+            "p1": {
+              "x": 1500,
+              "y": 6000
+            },
+            "p2": {
+              "x": 1500,
+              "y": 8000
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "e8",
+            "type": "mur",
+            "p1": {
+              "x": 0,
+              "y": 6000
+            },
+            "p2": {
+              "x": 1500,
+              "y": 6000
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "e9",
+            "type": "porte",
+            "p1": {
+              "x": 2300,
+              "y": 8000
+            },
+            "p2": {
+              "x": 3200,
+              "y": 8000
+            },
+            "epaisseur": 300,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "e10",
+            "type": "porte",
+            "p1": {
+              "x": 4000,
+              "y": 6000
+            },
+            "p2": {
+              "x": 4000,
+              "y": 6900
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "e11",
+            "type": "porte",
+            "p1": {
+              "x": 2600,
+              "y": 4000
+            },
+            "p2": {
+              "x": 3400,
+              "y": 4000
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "e12",
+            "type": "porte",
+            "p1": {
+              "x": 1500,
+              "y": 6500
+            },
+            "p2": {
+              "x": 1500,
+              "y": 7200
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "e13",
+            "type": "porte",
+            "p1": {
+              "x": 10000,
+              "y": 3200
+            },
+            "p2": {
+              "x": 10000,
+              "y": 4800
+            },
+            "epaisseur": 300,
+            "modele": "double",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "e14",
+            "type": "fenetre",
+            "p1": {
+              "x": 1000,
+              "y": 0
+            },
+            "p2": {
+              "x": 2600,
+              "y": 0
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "e15",
+            "type": "fenetre",
+            "p1": {
+              "x": 5800,
+              "y": 0
+            },
+            "p2": {
+              "x": 8400,
+              "y": 0
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "e16",
+            "type": "fenetre",
+            "p1": {
+              "x": 5800,
+              "y": 8000
+            },
+            "p2": {
+              "x": 8400,
+              "y": 8000
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "e17",
+            "type": "texte",
+            "position": {
+              "x": 1000,
+              "y": 3300
+            },
+            "texte": "Keuken",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "e18",
+            "type": "texte",
+            "position": {
+              "x": 2400,
+              "y": 5000
+            },
+            "texte": "Hal",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "e19",
+            "type": "texte",
+            "position": {
+              "x": 300,
+              "y": 7600
+            },
+            "texte": "Wc",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "e20",
+            "type": "texte",
+            "position": {
+              "x": 7000,
+              "y": 7300
+            },
+            "texte": "Living",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "e21",
+            "type": "texte",
+            "position": {
+              "x": 11200,
+              "y": 1200
+            },
+            "texte": "Terras",
+            "taille": 2,
+            "angle": 0
+          }
+        ],
+        "symboles": [
+          {
+            "id": "e22",
+            "noeudId": "c444dbd8-5120-495a-9e40-6e5af3822117",
+            "position": {
+              "x": 2750,
+              "y": 5600
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e23",
+            "noeudId": "b7609bc1-96ec-453b-8667-c3da231eb822",
+            "position": {
+              "x": 5800,
+              "y": 3000
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e24",
+            "noeudId": "b7609bc1-96ec-453b-8667-c3da231eb822",
+            "position": {
+              "x": 8200,
+              "y": 5000
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e25",
+            "noeudId": "86a377ca-98ae-4ba8-8069-e3b7b79d1a92",
+            "position": {
+              "x": 2000,
+              "y": 2000
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e26",
+            "noeudId": "52665728-96b9-4bc3-bdb0-78259d36a5a0",
+            "position": {
+              "x": 750,
+              "y": 7300
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e27",
+            "noeudId": "2aaffd15-e0bb-4a2a-bcab-1dade411dee1",
+            "position": {
+              "x": 10700,
+              "y": 2300
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e28",
+            "noeudId": "2aaffd15-e0bb-4a2a-bcab-1dade411dee1",
+            "position": {
+              "x": 10700,
+              "y": 5700
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e29",
+            "noeudId": "0904f274-6cfd-4fab-a39f-69cee6ad4408",
+            "position": {
+              "x": 3600,
+              "y": 7812.5
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e30",
+            "noeudId": "b153dad5-e5dc-4c5f-b739-f53c7e9838a9",
+            "position": {
+              "x": 3912.5,
+              "y": 4600
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e31",
+            "noeudId": "56967161-f684-4237-8b7a-1509aacbb81c",
+            "position": {
+              "x": 4087.5,
+              "y": 7350
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e32",
+            "noeudId": "acef4c18-1501-4ce3-a445-e04fd4345a2b",
+            "position": {
+              "x": 9812.5,
+              "y": 2600
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e33",
+            "noeudId": "345bf502-b8d0-4001-bdac-c34d4c598818",
+            "position": {
+              "x": 3912.5,
+              "y": 3300
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e34",
+            "noeudId": "a11ec7ec-edb9-4633-bf54-3f28a3ac60f4",
+            "position": {
+              "x": 1000,
+              "y": 6500
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "e35",
+            "noeudId": "7d6edd4a-457a-4333-93af-6764368c6e2e",
+            "position": {
+              "x": 9812.5,
+              "y": 5300
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          }
+        ],
+        "echelle": {
+          "automatique": true,
+          "valeur": 50,
+          "hauteurSymboles": 5
+        },
+        "lettrer": true,
+        "numeroter": true,
+        "feuille": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "libres": []
+  }
+}

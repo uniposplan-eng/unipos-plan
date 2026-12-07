@@ -1,0 +1,1580 @@
+{
+  "format": "unipos-plan",
+  "versionFormat": 2,
+  "infos": {
+    "client": {
+      "nom": "Beispiel: eine Hausautomationskarte, Taster wie die Verkabelung gezeichnet",
+      "adresse": {
+        "rue": "",
+        "numero": "",
+        "boite": "",
+        "codePostal": "",
+        "commune": "",
+        "pays": "Belgien"
+      },
+      "telephone": "",
+      "gsm": "",
+      "email": "",
+      "numeroEntreprise": ""
+    },
+    "installation": {
+      "memeAdresse": true,
+      "adresse": {
+        "rue": "",
+        "numero": "",
+        "boite": "",
+        "codePostal": "",
+        "commune": "",
+        "pays": "Belgien"
+      },
+      "ean": "",
+      "gestionnaireReseau": "",
+      "nature": "",
+      "epoque": ""
+    },
+    "installateur": {
+      "nom": "",
+      "adresse": {
+        "rue": "",
+        "numero": "",
+        "boite": "",
+        "codePostal": "",
+        "commune": "",
+        "pays": "Belgien"
+      },
+      "telephone": "",
+      "gsm": "",
+      "email": "",
+      "qualite": "",
+      "tva": "",
+      "client": false
+    },
+    "organisme": {
+      "nom": "",
+      "adresse": {
+        "rue": "",
+        "numero": "",
+        "boite": "",
+        "codePostal": "",
+        "commune": "",
+        "pays": "Belgien"
+      },
+      "telephone": "",
+      "gsm": "",
+      "email": ""
+    },
+    "reseau": {
+      "tension": "2 × 230 V ~ 50 Hz",
+      "schemaTerre": "TT",
+      "priseTerre": ""
+    },
+    "version": {
+      "numero": "1",
+      "date": "2026-10-30"
+    },
+    "journal": [],
+    "remarques": ""
+  },
+  "schema": {
+    "id": "41da3ec3-8c8a-4b66-ad1d-0d8e4c420f9c",
+    "type": "origine",
+    "proprietes": {},
+    "enfants": [
+      {
+        "id": "9a001d6e-b0ec-4bd8-82be-dd1d25361235",
+        "type": "cable",
+        "proprietes": {
+          "typeCable": "XVB",
+          "classeFeu": "Cca",
+          "nbConducteurs": 4,
+          "terre": false,
+          "section": 10,
+          "pose": "souterraine",
+          "conduit": false,
+          "longueur": 0,
+          "peSepare": ""
+        },
+        "enfants": [
+          {
+            "id": "8cff8012-9bf5-45cc-9104-41b9421ddaef",
+            "type": "compteur",
+            "proprietes": {
+              "texte": "kWh",
+              "courant": ""
+            },
+            "enfants": [
+              {
+                "id": "dd8da2c2-0210-4936-947a-d486c00cbcb1",
+                "type": "cable",
+                "proprietes": {
+                  "typeCable": "XVB",
+                  "classeFeu": "Cca",
+                  "nbConducteurs": 2,
+                  "terre": false,
+                  "section": 10,
+                  "pose": "indeterminee",
+                  "conduit": false,
+                  "longueur": 0,
+                  "peSepare": ""
+                },
+                "enfants": [
+                  {
+                    "id": "3ba91774-d5b1-4ba2-903c-13cd9b979088",
+                    "type": "tableau",
+                    "proprietes": {
+                      "marque": "",
+                      "coffretSepare": false,
+                      "nomCoffret": ""
+                    },
+                    "enfants": [
+                      {
+                        "id": "517077f0-1b0a-49db-bf0d-0f334d97f8a5",
+                        "type": "barrette-terre",
+                        "proprietes": {},
+                        "enfants": [
+                          {
+                            "id": "8362c810-c143-4736-8892-612345674485",
+                            "type": "terre",
+                            "proprietes": {
+                              "resistance": ""
+                            },
+                            "enfants": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "05deae3b-40e0-4577-a75d-bb9384e67971",
+                        "type": "differentiel",
+                        "proprietes": {
+                          "calibre": 40,
+                          "sensibilite": 300,
+                          "typeDiff": "A",
+                          "poles": 2,
+                          "courbe": "",
+                          "pouvoirCoupure": "",
+                          "selectif": false,
+                          "disjoncteur": false,
+                          "calibreDisjoncteur": "",
+                          "marquer": false,
+                          "repere": ""
+                        },
+                        "enfants": [
+                          {
+                            "id": "773010b2-3a1b-424f-9bb9-8598698e7327",
+                            "type": "differentiel",
+                            "proprietes": {
+                              "calibre": 40,
+                              "sensibilite": 30,
+                              "typeDiff": "A",
+                              "poles": 2,
+                              "courbe": "",
+                              "pouvoirCoupure": "",
+                              "selectif": false,
+                              "disjoncteur": false,
+                              "calibreDisjoncteur": "",
+                              "marquer": false,
+                              "repere": ""
+                            },
+                            "enfants": [
+                              {
+                                "id": "d14a3cd3-2299-4a30-814b-8b952c1ebb52",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 10,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Hausautomationskarte"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "cbb2f97f-92d4-4bc2-ada1-882ed9ca77d0",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "XVB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 1.5,
+                                      "pose": "encastree",
+                                      "conduit": false,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "350068e1-d64d-428c-8f11-6b164ee08cd6",
+                                        "type": "module",
+                                        "proprietes": {
+                                          "nom": "Hausautomationsmodul",
+                                          "sorties": [],
+                                          "symboleEntree": "AC",
+                                          "symboleSorties": "aucun",
+                                          "commande": "Versorgung der Karte"
+                                        },
+                                        "enfants": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "92a2701e-3687-4f94-abdc-6e441c36192c",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 10,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Busversorgung"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "21b287ef-9262-44b7-b634-83e5e8e2e39c",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "XVB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 1.5,
+                                      "pose": "encastree",
+                                      "conduit": false,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "73afc31a-4358-4728-ae76-e572ec8812c5",
+                                        "type": "module",
+                                        "proprietes": {
+                                          "nom": "Versorgung",
+                                          "sorties": [
+                                            "Bus"
+                                          ],
+                                          "symboleEntree": "AC",
+                                          "symboleSorties": "DC",
+                                          "commande": ""
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "ae06cb7b-9a0d-48d6-954a-89b788dfd8db",
+                                            "type": "cable",
+                                            "proprietes": {
+                                              "typeCable": "TGGF 1×4×0,8",
+                                              "classeFeu": "",
+                                              "nbConducteurs": "",
+                                              "terre": false,
+                                              "section": "",
+                                              "pose": "encastree",
+                                              "conduit": false,
+                                              "longueur": 0,
+                                              "peSepare": ""
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "df6abcd8-47f1-4b5d-9d69-145b9b228553",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Flur",
+                                                  "adresse": "X1",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "779b930f-7595-4183-92f7-2684bdd79dd0",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Treppe",
+                                                  "adresse": "X1",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "cc0e5d18-1c83-47e2-bdae-b9287b7485cc",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Wohnen",
+                                                  "adresse": "X2",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "63a701c9-04ad-4a3a-8cb6-20e9dfa2ef06",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Wohnen",
+                                                  "adresse": "X3",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "1d32fa58-9374-403d-ba82-cdb3c9c3b2e4",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Esszimmer",
+                                                  "adresse": "X3",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "b02a1228-0767-4a4b-927e-c269963897d9",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Küche",
+                                                  "adresse": "X4",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "a07ef10d-a421-465d-a5cb-8bfb3c80409f",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Kücheninsel",
+                                                  "adresse": "X5",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "c58b81fb-c75b-4ebd-a8a4-9e0a38dc65d5",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "WC",
+                                                  "adresse": "X6",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "b337d842-6e90-4f95-bf3f-a6785b64c551",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Waschküche",
+                                                  "adresse": "X7",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "0932175f-3418-4a66-8cfe-298ab51748b3",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Büro",
+                                                  "adresse": "X8",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "756d9900-14bd-4788-a5d0-1b7b7c30fee1",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Terrasse",
+                                                  "adresse": "X9",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "2c508ab7-92a0-4775-a2dd-25c5785b02bd",
+                                                "type": "detecteur-mouvement",
+                                                "proprietes": {
+                                                  "technologie": "IR",
+                                                  "adresse": "X10",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "cd436370-f75e-4878-af2f-5390635148ae",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Garage",
+                                                  "adresse": "X11",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "e4a8a129-d131-48f6-a5db-a0d4cfeccf81",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Küche",
+                                                  "adresse": "X11",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "0188248f-6336-487d-bfd1-b8803f54c5c0",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Keller",
+                                                  "adresse": "X12",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "8dc60ca4-209e-414b-8b4e-90b6feb2b4ad",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Flur",
+                                                  "adresse": "X13",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "47c5fa8b-3cd2-4e62-86eb-690858a22326",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Treppe oben",
+                                                  "adresse": "X13",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "3111bccb-1e08-427f-8b57-5fec15b2e399",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Zimmer 1",
+                                                  "adresse": "X14",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "5a3ad6fb-93a8-4c33-90f6-cdab9b4e5299",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Bett 1",
+                                                  "adresse": "X14",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "9a957c33-dfa8-455f-b8db-c29fb164c56e",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Zimmer 2",
+                                                  "adresse": "X15",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "51fd948b-6a19-4ce8-8348-c1f8858c920c",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Zimmer 3",
+                                                  "adresse": "X16",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "e772f071-f537-4399-ad49-f0f3cc76f4d9",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Ankleide",
+                                                  "adresse": "X17",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "cecb48dd-9161-413e-a482-14e160398026",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Badezimmer",
+                                                  "adresse": "X18",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "20a088f8-febf-4e6c-b1d5-95cc8ff063ff",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Badezimmer Spiegel",
+                                                  "adresse": "X19",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "2b3728c6-f8a7-416a-95d9-2c8e5b05f891",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Duschraum",
+                                                  "adresse": "X20",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "d252fb46-ea4b-4d56-84ba-8f44c9d89033",
+                                                "type": "detecteur-mouvement",
+                                                "proprietes": {
+                                                  "technologie": "IR",
+                                                  "adresse": "X21",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "f2475c8e-9b71-493d-9d23-a174fd02223e",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Dachboden",
+                                                  "adresse": "X22",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "29146354-b65b-4241-a3fe-7dab2b844272",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Fassade",
+                                                  "adresse": "X23",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "5985aa5b-b0c5-4b82-b831-a32609b95ce4",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": "Garten",
+                                                  "adresse": "X24",
+                                                  "fonctionDomotique": "entree"
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "f48839b3-fc62-4c1c-96bf-f71c9a979505",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 16,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Beleuchtung, Ausgänge 1 bis 12"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "62f7ef05-059b-4ef9-adda-b06a3c31ba70",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "XVB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 1.5,
+                                      "pose": "encastree",
+                                      "conduit": false,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "3b2c1594-3ccd-4aa3-a0ae-6bcd917653e9",
+                                        "type": "module",
+                                        "proprietes": {
+                                          "nom": "Hausautomationsmodul",
+                                          "sorties": [],
+                                          "symboleEntree": "aucun",
+                                          "symboleSorties": "aucun",
+                                          "commande": "Ausgänge 1 bis 12"
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "f1f52619-4a8e-4013-b9fd-e4c68f01c33c",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X1",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "ff2ac350-b229-4df9-bc99-21bfc5558e97",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "556345ea-5a9e-48b0-8b76-6ed54eb09594",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X2",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "67cefa53-2e78-4e11-bd05-bcb75f0d51f9",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "led",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 4
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "f9424b8c-bda4-47b1-9e49-08a60bfe1b1e",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X3",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "159f6864-a613-46f6-808a-d2136696c0b5",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 2
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "1fc3ef2a-518b-4ce2-972f-ab6bcb87f268",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X4",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "8fc836b8-e2fe-4481-95ec-b562c8df050d",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "led",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 3
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "0f0a424b-553d-46d0-be43-856e4c6d4dab",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X5",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "c7cf54ea-cce6-4acf-b6b6-6cdbea91525e",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 2
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "9503326e-d9b3-4f42-9875-e7ad769ff68e",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X6",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "1957b888-a2a3-46c4-a398-a244a2caf784",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "25d7f944-9186-476f-9ba4-ca64770b494c",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X7",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "6ef8de8c-ea7c-4cbb-b742-1760226ff014",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "107d2f24-d005-4a13-96be-36809a666f30",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X8",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "0138f260-221c-4bfd-8ffe-d4fc004b2570",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 2
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "f93c75a6-59ef-4868-a1d2-2a87d0c69e74",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X9",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "f3ef69b2-9cf7-4762-889a-e59998a4b502",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": true,
+                                                  "nombre": 2
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "24abe464-a993-4a2a-bbf1-b12534d52722",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X10",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "9ff8ab8c-e637-441b-b6e1-80cca48e44e3",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": true,
+                                                  "nombre": 2
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "aa46e2c7-1dc7-4437-82d6-0a8a9c4e37d5",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X11",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "4efab2eb-0b78-4896-8ff7-c6a7a1873e3b",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 2
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "71e25434-3fc9-4e7c-8d02-8f8b6a0be75a",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X12",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "9e834fe7-05bf-454a-aeb5-05029c4c0138",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "eeaba0a5-56ef-4de9-831d-106981d92df1",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 16,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Beleuchtung, Ausgänge 13 bis 24"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "f3a26c48-520c-40a9-955b-4571cecb59b0",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "XVB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 1.5,
+                                      "pose": "encastree",
+                                      "conduit": false,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "3cc7c86c-bef3-47c5-ba85-9986da7024e6",
+                                        "type": "module",
+                                        "proprietes": {
+                                          "nom": "Hausautomationsmodul",
+                                          "sorties": [],
+                                          "symboleEntree": "aucun",
+                                          "symboleSorties": "aucun",
+                                          "commande": "Ausgänge 13 bis 24"
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "216c0965-f646-4057-acd6-7878bdaefd61",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X13",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "f6873646-a00d-48f6-9450-313cadc8fe75",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "cd59fa89-75cf-4a92-8814-280f169844a2",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X14",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "f06b167c-2865-452d-9729-4618b5d06ab2",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "20de6116-460b-4f9a-b846-98a9215eb082",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X15",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "7c5ab28d-b04b-46ee-99ba-ed57373517b1",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "e7d32c8b-b54d-4849-bb28-c6d58783070e",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X16",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "a7aa6f92-7a49-4ab2-97c1-5964238f50cb",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "bc3ddf57-bda1-4155-9043-7a826ad700a4",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X17",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "fcb0c27a-ffb1-4201-b717-7101ebab49d9",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "21ba4b17-79d2-47f9-966b-626bbe936c8f",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X18",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "f1597c66-12af-46c6-8e51-a8cfe6305e14",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "led",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 3
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "81e54a84-6d2a-4162-81c6-f0557352f899",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X19",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "595c883f-6526-490b-87ed-54f47c7fe500",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "31353c9b-3dbb-443f-8ded-c079da28bbb2",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X20",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "2a7ec126-59fe-44e8-96d8-271ee09853cb",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "led",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 2
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "4f875870-8e8c-49d8-a880-270185af0d4e",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X21",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "9abb4990-4758-4a56-81cc-86d8306ea450",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "9c28b4f7-1cd6-4287-8530-2f1b51c86182",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X22",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "636d322b-39db-42c5-a095-01347d1f315f",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 2
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "03b31282-7515-4322-82f1-8b31b3f4d643",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X23",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "936fc73c-e40f-4eb8-ab49-bd64d713e6a9",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": true,
+                                                  "nombre": 2
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "dca371a8-f2ce-4516-b980-34e711c84826",
+                                            "type": "relais",
+                                            "proprietes": {
+                                              "type": "relais",
+                                              "repere": "",
+                                              "partie": "complet",
+                                              "adresse": "X24",
+                                              "fonctionDomotique": "sortie"
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "06ba2a8d-283c-4b9d-b016-d52685083ff3",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": true,
+                                                  "nombre": 3
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "pages": [
+      {
+        "id": "74bacd96-fba5-4b62-a11e-6ba3bb0845ee",
+        "titre": "Erdgeschoss",
+        "elements": [],
+        "symboles": [],
+        "echelle": {
+          "automatique": true,
+          "valeur": 50,
+          "hauteurSymboles": 5
+        },
+        "lettrer": true,
+        "numeroter": true,
+        "feuille": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "libres": []
+  }
+}

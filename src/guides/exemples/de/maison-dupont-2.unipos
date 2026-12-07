@@ -1,0 +1,3870 @@
+{
+  "format": "unipos-plan",
+  "versionFormat": 2,
+  "infos": {
+    "client": {
+      "nom": "Familie Dupont (erfundener Kunde)",
+      "adresse": {
+        "rue": "Beispielstraße",
+        "numero": "34",
+        "boite": "",
+        "codePostal": "4000",
+        "commune": "Lüttich",
+        "pays": "Belgien"
+      },
+      "telephone": "04 000 00 00",
+      "gsm": "",
+      "email": "",
+      "numeroEntreprise": ""
+    },
+    "installation": {
+      "memeAdresse": true,
+      "adresse": {
+        "rue": "",
+        "numero": "",
+        "boite": "",
+        "codePostal": "",
+        "commune": "",
+        "pays": "Belgien"
+      },
+      "ean": "541400000000000034",
+      "gestionnaireReseau": "",
+      "nature": "nouvelle",
+      "epoque": ""
+    },
+    "installateur": {
+      "nom": "Elektro Beispiel",
+      "adresse": {
+        "rue": "Stromstraße",
+        "numero": "1",
+        "boite": "",
+        "codePostal": "4000",
+        "commune": "Lüttich",
+        "pays": "Belgien"
+      },
+      "telephone": "",
+      "gsm": "",
+      "email": "",
+      "qualite": "Elektroinstallateur",
+      "tva": "",
+      "client": false
+    },
+    "organisme": {
+      "nom": "",
+      "adresse": {
+        "rue": "",
+        "numero": "",
+        "boite": "",
+        "codePostal": "",
+        "commune": "",
+        "pays": "Belgien"
+      },
+      "telephone": "",
+      "gsm": "",
+      "email": ""
+    },
+    "reseau": {
+      "tension": "3 × 400 V + N ~ 50 Hz",
+      "schemaTerre": "TT",
+      "priseTerre": "Erdungsring"
+    },
+    "version": {
+      "numero": "1",
+      "date": "2026-11-02"
+    },
+    "journal": [],
+    "remarques": ""
+  },
+  "schema": {
+    "id": "4e6f6774-c32a-44b7-b77e-bc872b031073",
+    "type": "origine",
+    "proprietes": {},
+    "enfants": [
+      {
+        "id": "37e0425a-b0b3-4679-8449-cbe301af3805",
+        "type": "cable",
+        "proprietes": {
+          "typeCable": "XVB",
+          "classeFeu": "Cca",
+          "nbConducteurs": 4,
+          "terre": false,
+          "section": 10,
+          "pose": "souterraine",
+          "conduit": false,
+          "longueur": 0,
+          "peSepare": ""
+        },
+        "enfants": [
+          {
+            "id": "71de34a0-b421-4a22-a0d5-ab3ad6ad254e",
+            "type": "compteur",
+            "proprietes": {
+              "texte": "kWh",
+              "courant": ""
+            },
+            "enfants": [
+              {
+                "id": "c95f07c3-1ebd-40f5-a643-11490353ee3d",
+                "type": "cable",
+                "proprietes": {
+                  "typeCable": "XVB",
+                  "classeFeu": "Cca",
+                  "nbConducteurs": 4,
+                  "terre": false,
+                  "section": 10,
+                  "pose": "indeterminee",
+                  "conduit": false,
+                  "longueur": 0,
+                  "peSepare": ""
+                },
+                "enfants": [
+                  {
+                    "id": "bd331d7d-bfa6-4093-8278-00b55b7be25a",
+                    "type": "tableau",
+                    "proprietes": {
+                      "marque": "",
+                      "coffretSepare": false,
+                      "nomCoffret": ""
+                    },
+                    "enfants": [
+                      {
+                        "id": "638fc4a6-7648-43c4-a564-b3611927c73f",
+                        "type": "barrette-terre",
+                        "proprietes": {},
+                        "enfants": [
+                          {
+                            "id": "2ba3ee8b-ab26-4b16-b8f0-bd0fb67fda61",
+                            "type": "terre",
+                            "proprietes": {
+                              "resistance": ""
+                            },
+                            "enfants": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "fbaedcd9-a0eb-41c7-91e1-ac74e13530e4",
+                        "type": "differentiel",
+                        "proprietes": {
+                          "calibre": 40,
+                          "sensibilite": 300,
+                          "typeDiff": "A",
+                          "poles": 4,
+                          "courbe": "",
+                          "pouvoirCoupure": "",
+                          "selectif": false,
+                          "disjoncteur": false,
+                          "calibreDisjoncteur": "",
+                          "marquer": false,
+                          "repere": ""
+                        },
+                        "enfants": [
+                          {
+                            "id": "7a73b6bc-7007-4435-9254-b0f9dd99b560",
+                            "type": "differentiel",
+                            "proprietes": {
+                              "calibre": 40,
+                              "sensibilite": 30,
+                              "typeDiff": "A",
+                              "poles": 4,
+                              "courbe": "",
+                              "pouvoirCoupure": "",
+                              "selectif": false,
+                              "disjoncteur": false,
+                              "calibreDisjoncteur": "",
+                              "marquer": false,
+                              "repere": ""
+                            },
+                            "enfants": [
+                              {
+                                "id": "397a4e10-4a65-4992-80b0-deae9b1788a2",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 16,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Beleuchtung Erdgeschoss"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "641d4c53-6edd-4024-8356-06e928d8790f",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 1.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "d384fd9f-dc6d-4eca-bee8-058e43082dd5",
+                                        "type": "interrupteur",
+                                        "proprietes": {
+                                          "type": "va-et-vient",
+                                          "poles": 0,
+                                          "lampeTemoin": false,
+                                          "lampeSignalisation": false,
+                                          "ouvertureRetardee": false,
+                                          "gradateur": false,
+                                          "tirette": false,
+                                          "volets": false,
+                                          "semiEtanche": false,
+                                          "dansTableau": false
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "84d8b83f-2d1b-4934-a66e-92dedd005285",
+                                            "type": "interrupteur",
+                                            "proprietes": {
+                                              "type": "permutateur",
+                                              "poles": 0,
+                                              "lampeTemoin": false,
+                                              "lampeSignalisation": false,
+                                              "ouvertureRetardee": false,
+                                              "gradateur": false,
+                                              "tirette": false,
+                                              "volets": false,
+                                              "semiEtanche": false,
+                                              "dansTableau": false
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "94cad8f4-ce30-4eca-b1ef-39cb17a1acc5",
+                                                "type": "interrupteur",
+                                                "proprietes": {
+                                                  "type": "va-et-vient",
+                                                  "poles": 0,
+                                                  "lampeTemoin": false,
+                                                  "lampeSignalisation": false,
+                                                  "ouvertureRetardee": false,
+                                                  "gradateur": false,
+                                                  "tirette": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "dansTableau": false
+                                                },
+                                                "enfants": [
+                                                  {
+                                                    "id": "8fdc8142-f746-4bc0-b2b2-20839232bb72",
+                                                    "type": "point-lumineux",
+                                                    "proprietes": {
+                                                      "type": "standard",
+                                                      "faisceau": "general",
+                                                      "tubes": 1,
+                                                      "secours": "non",
+                                                      "applique": false,
+                                                      "interrupteur": false,
+                                                      "detecteur": false,
+                                                      "semiEtanche": false,
+                                                      "nombre": 1
+                                                    },
+                                                    "enfants": []
+                                                  },
+                                                  {
+                                                    "id": "0472572a-8243-441b-a8d2-776e91007069",
+                                                    "type": "point-lumineux",
+                                                    "proprietes": {
+                                                      "type": "standard",
+                                                      "faisceau": "general",
+                                                      "tubes": 1,
+                                                      "secours": "non",
+                                                      "applique": false,
+                                                      "interrupteur": false,
+                                                      "detecteur": false,
+                                                      "semiEtanche": false,
+                                                      "nombre": 1
+                                                    },
+                                                    "enfants": []
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "4d3d2086-374e-4502-baf1-267c40e3a1ae",
+                                        "type": "interrupteur",
+                                        "proprietes": {
+                                          "type": "va-et-vient",
+                                          "poles": 0,
+                                          "lampeTemoin": false,
+                                          "lampeSignalisation": false,
+                                          "ouvertureRetardee": false,
+                                          "gradateur": false,
+                                          "tirette": false,
+                                          "volets": false,
+                                          "semiEtanche": false,
+                                          "dansTableau": false
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "3857c1e9-7f34-4dde-b1f4-9be762a695e1",
+                                            "type": "interrupteur",
+                                            "proprietes": {
+                                              "type": "va-et-vient",
+                                              "poles": 0,
+                                              "lampeTemoin": false,
+                                              "lampeSignalisation": false,
+                                              "ouvertureRetardee": false,
+                                              "gradateur": false,
+                                              "tirette": false,
+                                              "volets": false,
+                                              "semiEtanche": false,
+                                              "dansTableau": false
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "5b6ec7b0-e591-4cff-a84a-f40c6496c132",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              },
+                                              {
+                                                "id": "70ce79d0-5ec6-4c9c-ad6f-7777a3d4ec40",
+                                                "type": "point-lumineux",
+                                                "proprietes": {
+                                                  "type": "standard",
+                                                  "faisceau": "general",
+                                                  "tubes": 1,
+                                                  "secours": "non",
+                                                  "applique": false,
+                                                  "interrupteur": false,
+                                                  "detecteur": false,
+                                                  "semiEtanche": false,
+                                                  "nombre": 1
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "b77dddb8-d48b-47f6-a366-a782e4142220",
+                                        "type": "interrupteur",
+                                        "proprietes": {
+                                          "type": "simple",
+                                          "poles": 0,
+                                          "lampeTemoin": false,
+                                          "lampeSignalisation": false,
+                                          "ouvertureRetardee": false,
+                                          "gradateur": false,
+                                          "tirette": false,
+                                          "volets": false,
+                                          "semiEtanche": false,
+                                          "dansTableau": false
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "cafdcfaa-5a00-4bed-b7ed-316104d67763",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": false,
+                                              "nombre": 1
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "5b4cb366-795b-4d2c-b197-dd8ee5f736c8",
+                                        "type": "interrupteur",
+                                        "proprietes": {
+                                          "type": "simple",
+                                          "poles": 0,
+                                          "lampeTemoin": false,
+                                          "lampeSignalisation": false,
+                                          "ouvertureRetardee": false,
+                                          "gradateur": false,
+                                          "tirette": false,
+                                          "volets": false,
+                                          "semiEtanche": false,
+                                          "dansTableau": false
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "8914ee66-d6a4-4d1f-b58a-de93fab9b844",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": false,
+                                              "nombre": 1
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "bcaf9de5-d53d-456d-91fc-a56e75c1b123",
+                                        "type": "interrupteur",
+                                        "proprietes": {
+                                          "type": "simple",
+                                          "poles": 0,
+                                          "lampeTemoin": false,
+                                          "lampeSignalisation": false,
+                                          "ouvertureRetardee": false,
+                                          "gradateur": false,
+                                          "tirette": false,
+                                          "volets": false,
+                                          "semiEtanche": false,
+                                          "dansTableau": false
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "06f7f46b-70a4-402d-9504-f02e38190183",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": false,
+                                              "nombre": 1
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "05d978ed-7e55-4dfe-8c43-29cfce53721c",
+                                        "type": "interrupteur",
+                                        "proprietes": {
+                                          "type": "simple",
+                                          "poles": 0,
+                                          "lampeTemoin": false,
+                                          "lampeSignalisation": false,
+                                          "ouvertureRetardee": false,
+                                          "gradateur": false,
+                                          "tirette": false,
+                                          "volets": false,
+                                          "semiEtanche": false,
+                                          "dansTableau": false
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "e5f47ef3-a0c2-46c6-b90b-1b61d649a200",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": false,
+                                              "nombre": 1
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "b6f41752-fe69-4ea7-aaca-e75c9167d783",
+                                        "type": "interrupteur",
+                                        "proprietes": {
+                                          "type": "simple",
+                                          "poles": 0,
+                                          "lampeTemoin": false,
+                                          "lampeSignalisation": false,
+                                          "ouvertureRetardee": false,
+                                          "gradateur": false,
+                                          "tirette": false,
+                                          "volets": false,
+                                          "semiEtanche": false,
+                                          "dansTableau": false
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "486125f4-5572-4338-acd1-277b9e06ca82",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": false,
+                                              "nombre": 1
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "4b363c0f-e4d9-4808-835c-7f8e3843d510",
+                                        "type": "interrupteur",
+                                        "proprietes": {
+                                          "type": "simple",
+                                          "poles": 0,
+                                          "lampeTemoin": false,
+                                          "lampeSignalisation": false,
+                                          "ouvertureRetardee": false,
+                                          "gradateur": false,
+                                          "tirette": false,
+                                          "volets": false,
+                                          "semiEtanche": false,
+                                          "dansTableau": false
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "8db66b2f-7be0-4d94-a70d-b66c4327d96f",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": true,
+                                              "nombre": 1
+                                            },
+                                            "enfants": []
+                                          },
+                                          {
+                                            "id": "e44a1ee2-a7a0-41fc-ae06-3a06580ac97f",
+                                            "type": "point-lumineux",
+                                            "proprietes": {
+                                              "type": "standard",
+                                              "faisceau": "general",
+                                              "tubes": 1,
+                                              "secours": "non",
+                                              "applique": false,
+                                              "interrupteur": false,
+                                              "detecteur": false,
+                                              "semiEtanche": true,
+                                              "nombre": 1
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "ee5cd9bb-5d44-47ba-991d-62b3470d03a9",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Steckdosen Wohnraum"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "5cae0868-c323-47dc-8fc3-fd0c14c90658",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "f4129157-49cb-4ce1-930d-e8d112633d21",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "ec32d0fd-e7b9-495c-9aa3-6e29a9249183",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "427207bc-76cb-4fc2-a1ea-f6953543f4ff",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "30d41279-7c6f-45da-be4b-44fca77cb60e",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "e0bbfbfe-8653-46a3-a44b-9a4b1496e70d",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "21b7f1aa-382c-434d-8b5d-5ddb221f64dc",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Steckdosen Esszimmer, Flur und Büro"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "41bf883d-6409-4cbe-b6de-a2934efaab03",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "2b970e62-996f-44d8-a12b-bb4de2143e0a",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "abe15835-8604-4f8c-b89f-e6f087c4e5a6",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "b828f4da-94cd-4029-81f4-6a028af74608",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "2fbba186-bb89-4f2b-888e-96e57da6c690",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "4ffa8a3b-2c5f-4bc6-8227-dba1a450bd36",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "fe83af39-227f-4f06-90c5-90f76c69353d",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Steckdosen Arbeitsplatte"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "6498bcf0-4a27-4dcc-b491-5b81306eb093",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "218e2e96-d06d-4d01-b115-8b3cf83cbece",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "984fdf28-da48-48a1-9ade-fe563f6a56e2",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "6b98b85f-a423-41ba-988d-1ba9a29c661e",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "6d64a065-a824-4272-8622-98bd7b68c1ee",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Geschirrspüler"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "a9cac1b9-214b-4d91-8250-e9bfc7279525",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "5f25dac5-75d2-4372-a10e-922e990c8044",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "4ef3af1e-6454-474b-bca4-bc54feb5f322",
+                                            "type": "appareil",
+                                            "proprietes": {
+                                              "type": "lave-vaisselle",
+                                              "texte": ""
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "46fc027e-becf-4b65-ab58-c3f84093500d",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Backofen"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "46708383-0d9d-46cb-a27d-779aa447f3f6",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "7b20b43d-c6da-43e6-985d-34b9b9951322",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "81094843-1666-4f3b-a7a7-b6453eb28f1f",
+                                            "type": "appareil",
+                                            "proprietes": {
+                                              "type": "four",
+                                              "texte": ""
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "edea501a-68b4-4ce2-a677-c57b587ef338",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Kühlschrank und Mikrowelle"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "78897648-61c6-4637-9756-c6756e9b72e1",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "9d498cb6-868f-4616-bc2d-948d198cd5e5",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "32e515eb-2f57-486b-9430-839fb8a1bbe6",
+                                            "type": "appareil",
+                                            "proprietes": {
+                                              "type": "frigo",
+                                              "texte": ""
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "2fd6b138-3ed4-49b7-8b0a-fc980402cc61",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "c02118f7-b192-4994-97cf-184821f5704e",
+                                            "type": "appareil",
+                                            "proprietes": {
+                                              "type": "micro-ondes",
+                                              "texte": ""
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "3368f14c-3119-40f0-ba33-ac5ad94c437a",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Waschmaschine"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "366825d5-fd02-47c1-9480-757ed0129ff0",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "bf5b3aa3-ad31-48c8-ae50-72f2f9ee9a01",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "dbf8d24e-b609-4a72-878d-d17accf0dc2f",
+                                            "type": "appareil",
+                                            "proprietes": {
+                                              "type": "lave-linge",
+                                              "texte": ""
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "3f6966d3-f2ee-4b28-b6cd-7298c549cd83",
+                            "type": "differentiel",
+                            "proprietes": {
+                              "calibre": 40,
+                              "sensibilite": 30,
+                              "typeDiff": "A",
+                              "poles": 4,
+                              "courbe": "",
+                              "pouvoirCoupure": "",
+                              "selectif": false,
+                              "disjoncteur": false,
+                              "calibreDisjoncteur": "",
+                              "marquer": false,
+                              "repere": ""
+                            },
+                            "enfants": [
+                              {
+                                "id": "2ad87920-b321-4a15-a407-a62f8cc8227f",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Wäschetrockner"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "15946338-c794-4574-9a29-056d81fe19c2",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "125c41c6-6969-442b-9066-6710804ae49e",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "a9802514-04c6-4bff-babc-1d5af312957e",
+                                            "type": "appareil",
+                                            "proprietes": {
+                                              "type": "seche-linge",
+                                              "texte": ""
+                                            },
+                                            "enfants": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "b0867ad4-8be9-4c01-8f3b-294987e1b346",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Außensteckdosen"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "386fffa6-b733-4d68-9a94-68395f88b806",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "d137b6dd-f836-418d-be4c-95249c6d2542",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": true,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "8b70e6e8-94ed-4cdc-99f9-eb2922fa7756",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": true,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "42e25895-a31b-4815-9827-be311f721756",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Steckdosen Schlafzimmer 1 und 2"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "b5f28aa7-75ef-4bcf-be77-baac77927569",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "abf04d89-2a15-408d-8f0f-f52e3d218b36",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "81bd5fa3-9274-4dc8-a8df-5cf53e295f83",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "7fe7529a-f1a5-43c5-9554-63c97efc7f17",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "0ebca1a4-154b-4da9-8903-e61ffe42bfd0",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "de022d62-d477-4120-856c-1cd668896b2c",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "bef2962d-f4c9-4c99-9d36-7f59c30ce2af",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "423ad12d-537b-49b7-be62-7999d58f8200",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Steckdosen Schlafzimmer 3, Badezimmer und Treppenabsatz"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "f9d8b933-07b5-4b19-a947-03292812eb70",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "VOB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": true,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "a6e25675-423d-4022-9456-1908c5b5d805",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "2712484d-3e4d-4f5f-a6f5-fb57e2e07064",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "45987cf2-b891-4cfe-953f-c94106bc1545",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "cdcec2e1-4b39-4cef-a0b4-60d51238d732",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 2,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      },
+                                      {
+                                        "id": "ed64a4e9-0e16-44dd-b6c9-1e412619b4c5",
+                                        "type": "prise",
+                                        "proprietes": {
+                                          "terre": true,
+                                          "enfant": true,
+                                          "nombre": 1,
+                                          "representation": "empilee",
+                                          "semiEtanche": false,
+                                          "interrupteur": 0,
+                                          "verrouillage": false,
+                                          "transformateur": false,
+                                          "dansTableau": false,
+                                          "phases": 1,
+                                          "neutre": false,
+                                          "texte": ""
+                                        },
+                                        "enfants": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "41748443-dc99-453d-ab3f-8da448f38778",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 16,
+                                  "courbe": "C",
+                                  "poles": 2,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Beleuchtung Obergeschoss (Hausautomation)"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "d11dc15e-b1cf-4af6-bfa1-98542fd5d765",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "XVB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 3,
+                                      "terre": true,
+                                      "section": 1.5,
+                                      "pose": "encastree",
+                                      "conduit": false,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "9b31c499-6a8f-4d1d-b1ff-2796b7452370",
+                                        "type": "module",
+                                        "proprietes": {
+                                          "nom": "Hausautomationsmodul",
+                                          "sorties": [],
+                                          "symboleEntree": "aucun",
+                                          "symboleSorties": "aucun",
+                                          "commande": ""
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "d6c5bd0a-c223-46d9-9b8b-d63c3293f11b",
+                                            "type": "bouton-poussoir",
+                                            "proprietes": {
+                                              "lampeTemoin": false,
+                                              "accesProtege": false,
+                                              "contacts": 1,
+                                              "variateur": false,
+                                              "volets": false,
+                                              "semiEtanche": false,
+                                              "reduit": false,
+                                              "nom": ""
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "03b48c63-7f31-46bc-9b03-334345c16ec6",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": ""
+                                                },
+                                                "enfants": [
+                                                  {
+                                                    "id": "feb94286-4bc6-4ef7-bb75-d28ab08cafc4",
+                                                    "type": "relais",
+                                                    "proprietes": {
+                                                      "type": "relais",
+                                                      "repere": "",
+                                                      "partie": "complet"
+                                                    },
+                                                    "enfants": [
+                                                      {
+                                                        "id": "0db8a44a-78a7-4d33-9c3f-7819ce5899a6",
+                                                        "type": "point-lumineux",
+                                                        "proprietes": {
+                                                          "type": "standard",
+                                                          "faisceau": "general",
+                                                          "tubes": 1,
+                                                          "secours": "non",
+                                                          "applique": false,
+                                                          "interrupteur": false,
+                                                          "detecteur": false,
+                                                          "semiEtanche": false,
+                                                          "nombre": 1
+                                                        },
+                                                        "enfants": []
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "a2534d48-d117-4ce2-b7b4-c33de0d2be52",
+                                            "type": "bouton-poussoir",
+                                            "proprietes": {
+                                              "lampeTemoin": false,
+                                              "accesProtege": false,
+                                              "contacts": 1,
+                                              "variateur": false,
+                                              "volets": false,
+                                              "semiEtanche": false,
+                                              "reduit": false,
+                                              "nom": ""
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "9906a27a-ca80-4370-b10a-b60d1ac6f077",
+                                                "type": "relais",
+                                                "proprietes": {
+                                                  "type": "relais",
+                                                  "repere": "",
+                                                  "partie": "complet"
+                                                },
+                                                "enfants": [
+                                                  {
+                                                    "id": "ded01719-6f01-4402-bd22-0710ca8c6af1",
+                                                    "type": "point-lumineux",
+                                                    "proprietes": {
+                                                      "type": "standard",
+                                                      "faisceau": "general",
+                                                      "tubes": 1,
+                                                      "secours": "non",
+                                                      "applique": false,
+                                                      "interrupteur": false,
+                                                      "detecteur": false,
+                                                      "semiEtanche": false,
+                                                      "nombre": 1
+                                                    },
+                                                    "enfants": []
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "736a36c1-be30-4324-9619-6098c0858520",
+                                            "type": "bouton-poussoir",
+                                            "proprietes": {
+                                              "lampeTemoin": false,
+                                              "accesProtege": false,
+                                              "contacts": 1,
+                                              "variateur": false,
+                                              "volets": false,
+                                              "semiEtanche": false,
+                                              "reduit": false,
+                                              "nom": ""
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "337c8070-8ccc-444e-b46e-45873bafb492",
+                                                "type": "bouton-poussoir",
+                                                "proprietes": {
+                                                  "lampeTemoin": false,
+                                                  "accesProtege": false,
+                                                  "contacts": 1,
+                                                  "variateur": false,
+                                                  "volets": false,
+                                                  "semiEtanche": false,
+                                                  "reduit": false,
+                                                  "nom": ""
+                                                },
+                                                "enfants": [
+                                                  {
+                                                    "id": "a7d7e808-9731-417d-9584-ce940f617fd6",
+                                                    "type": "relais",
+                                                    "proprietes": {
+                                                      "type": "relais",
+                                                      "repere": "",
+                                                      "partie": "complet"
+                                                    },
+                                                    "enfants": [
+                                                      {
+                                                        "id": "595a1a13-a872-43f4-96de-0a1d8e8e0b33",
+                                                        "type": "point-lumineux",
+                                                        "proprietes": {
+                                                          "type": "standard",
+                                                          "faisceau": "general",
+                                                          "tubes": 1,
+                                                          "secours": "non",
+                                                          "applique": false,
+                                                          "interrupteur": false,
+                                                          "detecteur": false,
+                                                          "semiEtanche": false,
+                                                          "nombre": 1
+                                                        },
+                                                        "enfants": []
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "c5d49486-8b10-4b03-90fe-2ed47b2e1964",
+                                            "type": "bouton-poussoir",
+                                            "proprietes": {
+                                              "lampeTemoin": false,
+                                              "accesProtege": false,
+                                              "contacts": 1,
+                                              "variateur": false,
+                                              "volets": false,
+                                              "semiEtanche": false,
+                                              "reduit": false,
+                                              "nom": ""
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "86b70075-6a92-4ac3-9e9f-6af6eab4ac69",
+                                                "type": "relais",
+                                                "proprietes": {
+                                                  "type": "relais",
+                                                  "repere": "",
+                                                  "partie": "complet"
+                                                },
+                                                "enfants": [
+                                                  {
+                                                    "id": "c7996678-0da7-441b-a398-c190e61b306d",
+                                                    "type": "point-lumineux",
+                                                    "proprietes": {
+                                                      "type": "standard",
+                                                      "faisceau": "general",
+                                                      "tubes": 1,
+                                                      "secours": "non",
+                                                      "applique": false,
+                                                      "interrupteur": false,
+                                                      "detecteur": false,
+                                                      "semiEtanche": false,
+                                                      "nombre": 1
+                                                    },
+                                                    "enfants": []
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "id": "6c98fc1a-3f51-4919-b694-2c17d6bffbcc",
+                                            "type": "bouton-poussoir",
+                                            "proprietes": {
+                                              "lampeTemoin": false,
+                                              "accesProtege": false,
+                                              "contacts": 1,
+                                              "variateur": false,
+                                              "volets": false,
+                                              "semiEtanche": false,
+                                              "reduit": false,
+                                              "nom": ""
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "2fbe7883-9e97-4d37-84eb-2e4a0938761f",
+                                                "type": "relais",
+                                                "proprietes": {
+                                                  "type": "relais",
+                                                  "repere": "",
+                                                  "partie": "complet"
+                                                },
+                                                "enfants": [
+                                                  {
+                                                    "id": "0267e049-8c40-4544-a20c-bcc25adfd0a4",
+                                                    "type": "point-lumineux",
+                                                    "proprietes": {
+                                                      "type": "standard",
+                                                      "faisceau": "general",
+                                                      "tubes": 1,
+                                                      "secours": "non",
+                                                      "applique": false,
+                                                      "interrupteur": false,
+                                                      "detecteur": false,
+                                                      "semiEtanche": false,
+                                                      "nombre": 1
+                                                    },
+                                                    "enfants": []
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "97f265f3-52a1-47c8-ad52-6d40bdc9ba30",
+                            "type": "disjoncteur",
+                            "proprietes": {
+                              "calibre": 20,
+                              "courbe": "C",
+                              "poles": 4,
+                              "pouvoirCoupure": 3,
+                              "nomCircuit": "Kochfeld"
+                            },
+                            "enfants": [
+                              {
+                                "id": "416669e1-e77c-44f8-8feb-dfd6ed58651b",
+                                "type": "cable",
+                                "proprietes": {
+                                  "typeCable": "VOB",
+                                  "classeFeu": "",
+                                  "nbConducteurs": 5,
+                                  "terre": true,
+                                  "section": 2.5,
+                                  "pose": "encastree",
+                                  "conduit": true,
+                                  "longueur": 0,
+                                  "peSepare": ""
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "74f3cca9-87fa-4608-8877-9f5ce3ba984f",
+                                    "type": "appareil",
+                                    "proprietes": {
+                                      "type": "cuisiniere",
+                                      "texte": ""
+                                    },
+                                    "enfants": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "331e14ae-6709-44a2-956f-378ebac1bac9",
+                            "type": "differentiel",
+                            "proprietes": {
+                              "calibre": 40,
+                              "sensibilite": 30,
+                              "typeDiff": "B",
+                              "poles": 4,
+                              "courbe": "",
+                              "pouvoirCoupure": "",
+                              "selectif": false,
+                              "disjoncteur": false,
+                              "calibreDisjoncteur": "",
+                              "marquer": false,
+                              "repere": ""
+                            },
+                            "enfants": [
+                              {
+                                "id": "cdf33511-70c7-40b3-afb6-ac064e679cae",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 20,
+                                  "courbe": "C",
+                                  "poles": 4,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Ladestation"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "67f3fcf8-6a9d-4160-b332-f53d3fcb6bb0",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "XVB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 5,
+                                      "terre": true,
+                                      "section": 6,
+                                      "pose": "encastree",
+                                      "conduit": false,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "aa8f7ab6-a92b-4a90-b70f-6a7a3bc49a95",
+                                        "type": "borne-recharge",
+                                        "proprietes": {
+                                          "inscription": "11 kW",
+                                          "points": 1,
+                                          "rdcdd": false,
+                                          "bidirectionnelle": false
+                                        },
+                                        "enfants": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "30af0c27-688b-4b38-9f7e-c656b2d879e7",
+                            "type": "differentiel",
+                            "proprietes": {
+                              "calibre": 40,
+                              "sensibilite": 30,
+                              "typeDiff": "A",
+                              "poles": 4,
+                              "courbe": "",
+                              "pouvoirCoupure": "",
+                              "selectif": false,
+                              "disjoncteur": false,
+                              "calibreDisjoncteur": "",
+                              "marquer": false,
+                              "repere": ""
+                            },
+                            "enfants": [
+                              {
+                                "id": "0afc466a-7087-4d44-8813-d8e856c8c8b2",
+                                "type": "disjoncteur",
+                                "proprietes": {
+                                  "calibre": 16,
+                                  "courbe": "C",
+                                  "poles": 4,
+                                  "pouvoirCoupure": 3,
+                                  "nomCircuit": "Photovoltaik"
+                                },
+                                "enfants": [
+                                  {
+                                    "id": "78ea2156-cdfb-4120-bd65-8717a589ab25",
+                                    "type": "cable",
+                                    "proprietes": {
+                                      "typeCable": "XVB",
+                                      "classeFeu": "",
+                                      "nbConducteurs": 5,
+                                      "terre": true,
+                                      "section": 2.5,
+                                      "pose": "encastree",
+                                      "conduit": false,
+                                      "longueur": 0,
+                                      "peSepare": ""
+                                    },
+                                    "enfants": [
+                                      {
+                                        "id": "67d593b3-7009-4969-b31a-3a8d777d34b8",
+                                        "type": "onduleur",
+                                        "proprietes": {
+                                          "conversion": "dc-ac",
+                                          "inscription": "10 kVA",
+                                          "courantAc": ""
+                                        },
+                                        "enfants": [
+                                          {
+                                            "id": "a4777f0a-2ab4-45cc-885d-7f7f3a17b81b",
+                                            "type": "cable",
+                                            "proprietes": {
+                                              "typeCable": "H1Z2Z2-K",
+                                              "classeFeu": "",
+                                              "nbConducteurs": 2,
+                                              "terre": false,
+                                              "section": 4,
+                                              "pose": "encastree",
+                                              "conduit": false,
+                                              "longueur": 0,
+                                              "peSepare": ""
+                                            },
+                                            "enfants": [
+                                              {
+                                                "id": "929fd2a2-3899-4663-b058-afd9b44d5040",
+                                                "type": "panneau-solaire",
+                                                "proprietes": {
+                                                  "forme": "v",
+                                                  "inscription": "24 ×\n410 Wp"
+                                                },
+                                                "enfants": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "pages": [
+      {
+        "id": "48cf0955-d7c5-411d-ae60-b5ad79eb4154",
+        "titre": "Erdgeschoss",
+        "elements": [
+          {
+            "id": "m1",
+            "type": "mur",
+            "p1": {
+              "x": 300,
+              "y": 300
+            },
+            "p2": {
+              "x": 9900,
+              "y": 300
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "m2",
+            "type": "mur",
+            "p1": {
+              "x": 9900,
+              "y": 300
+            },
+            "p2": {
+              "x": 9900,
+              "y": 7400
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "m3",
+            "type": "mur",
+            "p1": {
+              "x": 9900,
+              "y": 7400
+            },
+            "p2": {
+              "x": 300,
+              "y": 7400
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "m4",
+            "type": "mur",
+            "p1": {
+              "x": 300,
+              "y": 7400
+            },
+            "p2": {
+              "x": 300,
+              "y": 300
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "m5",
+            "type": "mur",
+            "p1": {
+              "x": 300,
+              "y": 3800
+            },
+            "p2": {
+              "x": 9900,
+              "y": 3800
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "m6",
+            "type": "mur",
+            "p1": {
+              "x": 3800,
+              "y": 300
+            },
+            "p2": {
+              "x": 3800,
+              "y": 3800
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "m7",
+            "type": "mur",
+            "p1": {
+              "x": 6600,
+              "y": 300
+            },
+            "p2": {
+              "x": 6600,
+              "y": 3800
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "m8",
+            "type": "mur",
+            "p1": {
+              "x": 2600,
+              "y": 3800
+            },
+            "p2": {
+              "x": 2600,
+              "y": 7400
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "m9",
+            "type": "mur",
+            "p1": {
+              "x": 5000,
+              "y": 3800
+            },
+            "p2": {
+              "x": 5000,
+              "y": 7400
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "m10",
+            "type": "mur",
+            "p1": {
+              "x": 300,
+              "y": 5400
+            },
+            "p2": {
+              "x": 2600,
+              "y": 5400
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "m11",
+            "type": "porte",
+            "p1": {
+              "x": 3400,
+              "y": 7400
+            },
+            "p2": {
+              "x": 4300,
+              "y": 7400
+            },
+            "epaisseur": 300,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m12",
+            "type": "porte",
+            "p1": {
+              "x": 5000,
+              "y": 4600
+            },
+            "p2": {
+              "x": 5000,
+              "y": 5400
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m13",
+            "type": "porte",
+            "p1": {
+              "x": 2600,
+              "y": 4200
+            },
+            "p2": {
+              "x": 2600,
+              "y": 4900
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m14",
+            "type": "porte",
+            "p1": {
+              "x": 2600,
+              "y": 6000
+            },
+            "p2": {
+              "x": 2600,
+              "y": 6700
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m15",
+            "type": "porte",
+            "p1": {
+              "x": 2800,
+              "y": 3800
+            },
+            "p2": {
+              "x": 3600,
+              "y": 3800
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m16",
+            "type": "porte",
+            "p1": {
+              "x": 4000,
+              "y": 3800
+            },
+            "p2": {
+              "x": 4800,
+              "y": 3800
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m17",
+            "type": "porte",
+            "p1": {
+              "x": 6600,
+              "y": 1500
+            },
+            "p2": {
+              "x": 6600,
+              "y": 2300
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m18",
+            "type": "porte",
+            "p1": {
+              "x": 5600,
+              "y": 3800
+            },
+            "p2": {
+              "x": 6400,
+              "y": 3800
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m19",
+            "type": "porte",
+            "p1": {
+              "x": 9900,
+              "y": 4800
+            },
+            "p2": {
+              "x": 9900,
+              "y": 6200
+            },
+            "epaisseur": 300,
+            "modele": "double",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m20",
+            "type": "fenetre",
+            "p1": {
+              "x": 1200,
+              "y": 300
+            },
+            "p2": {
+              "x": 2800,
+              "y": 300
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "m21",
+            "type": "fenetre",
+            "p1": {
+              "x": 4400,
+              "y": 300
+            },
+            "p2": {
+              "x": 6000,
+              "y": 300
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "m22",
+            "type": "fenetre",
+            "p1": {
+              "x": 7400,
+              "y": 300
+            },
+            "p2": {
+              "x": 9000,
+              "y": 300
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "m23",
+            "type": "fenetre",
+            "p1": {
+              "x": 6400,
+              "y": 7400
+            },
+            "p2": {
+              "x": 8600,
+              "y": 7400
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "m24",
+            "type": "fenetre",
+            "p1": {
+              "x": 300,
+              "y": 4300
+            },
+            "p2": {
+              "x": 300,
+              "y": 4900
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "m25",
+            "type": "texte",
+            "position": {
+              "x": 2050,
+              "y": 1100
+            },
+            "texte": "Büro",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "m26",
+            "type": "texte",
+            "position": {
+              "x": 5200,
+              "y": 1100
+            },
+            "texte": "Esszimmer",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "m27",
+            "type": "texte",
+            "position": {
+              "x": 8250,
+              "y": 1100
+            },
+            "texte": "Küche",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "m28",
+            "type": "texte",
+            "position": {
+              "x": 1450,
+              "y": 4150
+            },
+            "texte": "WC",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "m29",
+            "type": "texte",
+            "position": {
+              "x": 1600,
+              "y": 5850
+            },
+            "texte": "Waschküche",
+            "taille": 2,
+            "angle": 0,
+            "reduction": 0.79
+          },
+          {
+            "id": "m30",
+            "type": "texte",
+            "position": {
+              "x": 3800,
+              "y": 5250
+            },
+            "texte": "Flur",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "m31",
+            "type": "texte",
+            "position": {
+              "x": 7400,
+              "y": 6700
+            },
+            "texte": "Wohnen",
+            "taille": 2,
+            "angle": 0,
+            "reduction": 0.82
+          },
+          {
+            "id": "m32",
+            "type": "texte",
+            "position": {
+              "x": 11800,
+              "y": 6000
+            },
+            "texte": "Terrasse",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "m33",
+            "type": "texte",
+            "position": {
+              "x": 11800,
+              "y": 1000
+            },
+            "texte": "Carport",
+            "taille": 2,
+            "angle": 0
+          }
+        ],
+        "symboles": [
+          {
+            "id": "m56",
+            "noeudId": "d384fd9f-dc6d-4eca-bee8-058e43082dd5",
+            "position": {
+              "x": 4600,
+              "y": 7225
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m57",
+            "noeudId": "84d8b83f-2d1b-4934-a66e-92dedd005285",
+            "position": {
+              "x": 2675,
+              "y": 5600
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m58",
+            "noeudId": "94cad8f4-ce30-4eca-b1ef-39cb17a1acc5",
+            "position": {
+              "x": 4925,
+              "y": 4300
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m59",
+            "noeudId": "8fdc8142-f746-4bc0-b2b2-20839232bb72",
+            "position": {
+              "x": 3800,
+              "y": 4500
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m60",
+            "noeudId": "0472572a-8243-441b-a8d2-776e91007069",
+            "position": {
+              "x": 3800,
+              "y": 6050
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m61",
+            "noeudId": "4d3d2086-374e-4502-baf1-267c40e3a1ae",
+            "position": {
+              "x": 5075,
+              "y": 5700
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m62",
+            "noeudId": "3857c1e9-7f34-4dde-b1f4-9be762a695e1",
+            "position": {
+              "x": 9725,
+              "y": 4400
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m63",
+            "noeudId": "5b6ec7b0-e591-4cff-a84a-f40c6496c132",
+            "position": {
+              "x": 6400,
+              "y": 5600
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m64",
+            "noeudId": "70ce79d0-5ec6-4c9c-ad6f-7777a3d4ec40",
+            "position": {
+              "x": 8400,
+              "y": 5600
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m65",
+            "noeudId": "b77dddb8-d48b-47f6-a366-a782e4142220",
+            "position": {
+              "x": 4900,
+              "y": 3725
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m66",
+            "noeudId": "cafdcfaa-5a00-4bed-b7ed-316104d67763",
+            "position": {
+              "x": 5200,
+              "y": 2000
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m67",
+            "noeudId": "5b4cb366-795b-4d2c-b197-dd8ee5f736c8",
+            "position": {
+              "x": 6675,
+              "y": 2600
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m68",
+            "noeudId": "8914ee66-d6a4-4d1f-b58a-de93fab9b844",
+            "position": {
+              "x": 8250,
+              "y": 2000
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m69",
+            "noeudId": "bcaf9de5-d53d-456d-91fc-a56e75c1b123",
+            "position": {
+              "x": 2700,
+              "y": 3725
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m70",
+            "noeudId": "06f7f46b-70a4-402d-9504-f02e38190183",
+            "position": {
+              "x": 2050,
+              "y": 2000
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m71",
+            "noeudId": "05d978ed-7e55-4dfe-8c43-29cfce53721c",
+            "position": {
+              "x": 2525,
+              "y": 5100
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m72",
+            "noeudId": "e5f47ef3-a0c2-46c6-b90b-1b61d649a200",
+            "position": {
+              "x": 1450,
+              "y": 4650
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m73",
+            "noeudId": "b6f41752-fe69-4ea7-aaca-e75c9167d783",
+            "position": {
+              "x": 2525,
+              "y": 5800
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m74",
+            "noeudId": "486125f4-5572-4338-acd1-277b9e06ca82",
+            "position": {
+              "x": 1450,
+              "y": 6450
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m75",
+            "noeudId": "4b363c0f-e4d9-4808-835c-7f8e3843d510",
+            "position": {
+              "x": 9725,
+              "y": 6600
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m76",
+            "noeudId": "8db66b2f-7be0-4d94-a70d-b66c4327d96f",
+            "position": {
+              "x": 10600,
+              "y": 4400
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m77",
+            "noeudId": "e44a1ee2-a7a0-41fc-ae06-3a06580ac97f",
+            "position": {
+              "x": 10600,
+              "y": 6800
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m78",
+            "noeudId": "f4129157-49cb-4ce1-930d-e8d112633d21",
+            "position": {
+              "x": 5075,
+              "y": 6900
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m79",
+            "noeudId": "ec32d0fd-e7b9-495c-9aa3-6e29a9249183",
+            "position": {
+              "x": 9000,
+              "y": 7225
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m80",
+            "noeudId": "427207bc-76cb-4fc2-a1ea-f6953543f4ff",
+            "position": {
+              "x": 6000,
+              "y": 7225
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m81",
+            "noeudId": "30d41279-7c6f-45da-be4b-44fca77cb60e",
+            "position": {
+              "x": 5075,
+              "y": 4100
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m82",
+            "noeudId": "e0bbfbfe-8653-46a3-a44b-9a4b1496e70d",
+            "position": {
+              "x": 8000,
+              "y": 3875
+            },
+            "rotation": 90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m83",
+            "noeudId": "2b970e62-996f-44d8-a12b-bb4de2143e0a",
+            "position": {
+              "x": 3875,
+              "y": 1500
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m84",
+            "noeudId": "abe15835-8604-4f8c-b89f-e6f087c4e5a6",
+            "position": {
+              "x": 6525,
+              "y": 3000
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m85",
+            "noeudId": "b828f4da-94cd-4029-81f4-6a028af74608",
+            "position": {
+              "x": 4925,
+              "y": 6800
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m86",
+            "noeudId": "2fbba186-bb89-4f2b-888e-96e57da6c690",
+            "position": {
+              "x": 475,
+              "y": 1500
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m87",
+            "noeudId": "4ffa8a3b-2c5f-4bc6-8227-dba1a450bd36",
+            "position": {
+              "x": 3725,
+              "y": 2500
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m88",
+            "noeudId": "218e2e96-d06d-4d01-b115-8b3cf83cbece",
+            "position": {
+              "x": 9725,
+              "y": 1000
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m89",
+            "noeudId": "984fdf28-da48-48a1-9ade-fe563f6a56e2",
+            "position": {
+              "x": 9725,
+              "y": 2000
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m90",
+            "noeudId": "6b98b85f-a423-41ba-988d-1ba9a29c661e",
+            "position": {
+              "x": 7600,
+              "y": 475
+            },
+            "rotation": 90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m91",
+            "noeudId": "5f25dac5-75d2-4372-a10e-922e990c8044",
+            "position": {
+              "x": 9725,
+              "y": 3000
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m93",
+            "noeudId": "7b20b43d-c6da-43e6-985d-34b9b9951322",
+            "position": {
+              "x": 6900,
+              "y": 475
+            },
+            "rotation": 90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m95",
+            "noeudId": "9d498cb6-868f-4616-bc2d-948d198cd5e5",
+            "position": {
+              "x": 6675,
+              "y": 3300
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m97",
+            "noeudId": "2fd6b138-3ed4-49b7-8b0a-fc980402cc61",
+            "position": {
+              "x": 8000,
+              "y": 3725
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m99",
+            "noeudId": "bf5b3aa3-ad31-48c8-ae50-72f2f9ee9a01",
+            "position": {
+              "x": 1100,
+              "y": 7225
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m101",
+            "noeudId": "125c41c6-6969-442b-9066-6710804ae49e",
+            "position": {
+              "x": 1900,
+              "y": 7225
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m103",
+            "noeudId": "d137b6dd-f836-418d-be4c-95249c6d2542",
+            "position": {
+              "x": 10075,
+              "y": 7000
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m104",
+            "noeudId": "8b70e6e8-94ed-4cdc-99f9-eb2922fa7756",
+            "position": {
+              "x": 10075,
+              "y": 2600
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m116",
+            "noeudId": "71de34a0-b421-4a22-a0d5-ab3ad6ad254e",
+            "position": {
+              "x": 590,
+              "y": 6500
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m117",
+            "noeudId": "bd331d7d-bfa6-4093-8278-00b55b7be25a",
+            "position": {
+              "x": 530,
+              "y": 5950
+            },
+            "rotation": 90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m118",
+            "noeudId": "2ba3ee8b-ab26-4b16-b8f0-bd0fb67fda61",
+            "position": {
+              "x": 560,
+              "y": 7050
+            },
+            "rotation": 90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m119",
+            "noeudId": "74f3cca9-87fa-4608-8877-9f5ce3ba984f",
+            "position": {
+              "x": 8500,
+              "y": 575
+            },
+            "rotation": 90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m120",
+            "noeudId": "aa8f7ab6-a92b-4a90-b70f-6a7a3bc49a95",
+            "position": {
+              "x": 10075,
+              "y": 1500
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          }
+        ],
+        "echelle": {
+          "automatique": true,
+          "valeur": 50,
+          "hauteurSymboles": 5
+        },
+        "lettrer": true,
+        "numeroter": true,
+        "feuille": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "27fc56a3-300d-4341-9f02-0cb915506e02",
+        "titre": "Obergeschoss",
+        "elements": [
+          {
+            "id": "m34",
+            "type": "mur",
+            "p1": {
+              "x": 300,
+              "y": 300
+            },
+            "p2": {
+              "x": 9900,
+              "y": 300
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "m35",
+            "type": "mur",
+            "p1": {
+              "x": 9900,
+              "y": 300
+            },
+            "p2": {
+              "x": 9900,
+              "y": 7400
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "m36",
+            "type": "mur",
+            "p1": {
+              "x": 9900,
+              "y": 7400
+            },
+            "p2": {
+              "x": 300,
+              "y": 7400
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "m37",
+            "type": "mur",
+            "p1": {
+              "x": 300,
+              "y": 7400
+            },
+            "p2": {
+              "x": 300,
+              "y": 300
+            },
+            "epaisseur": 300,
+            "fleche": 0
+          },
+          {
+            "id": "m38",
+            "type": "mur",
+            "p1": {
+              "x": 300,
+              "y": 3200
+            },
+            "p2": {
+              "x": 9900,
+              "y": 3200
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "m39",
+            "type": "mur",
+            "p1": {
+              "x": 300,
+              "y": 4400
+            },
+            "p2": {
+              "x": 9900,
+              "y": 4400
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "m40",
+            "type": "mur",
+            "p1": {
+              "x": 3600,
+              "y": 300
+            },
+            "p2": {
+              "x": 3600,
+              "y": 3200
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "m41",
+            "type": "mur",
+            "p1": {
+              "x": 5000,
+              "y": 4400
+            },
+            "p2": {
+              "x": 5000,
+              "y": 7400
+            },
+            "epaisseur": 100,
+            "fleche": 0
+          },
+          {
+            "id": "m42",
+            "type": "porte",
+            "p1": {
+              "x": 2400,
+              "y": 3200
+            },
+            "p2": {
+              "x": 3200,
+              "y": 3200
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m43",
+            "type": "porte",
+            "p1": {
+              "x": 4000,
+              "y": 3200
+            },
+            "p2": {
+              "x": 4800,
+              "y": 3200
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m44",
+            "type": "porte",
+            "p1": {
+              "x": 3800,
+              "y": 4400
+            },
+            "p2": {
+              "x": 4600,
+              "y": 4400
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m45",
+            "type": "porte",
+            "p1": {
+              "x": 5400,
+              "y": 4400
+            },
+            "p2": {
+              "x": 6200,
+              "y": 4400
+            },
+            "epaisseur": 100,
+            "modele": "pivotante",
+            "sens": "droite",
+            "retournee": false
+          },
+          {
+            "id": "m46",
+            "type": "fenetre",
+            "p1": {
+              "x": 1200,
+              "y": 300
+            },
+            "p2": {
+              "x": 2400,
+              "y": 300
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "m47",
+            "type": "fenetre",
+            "p1": {
+              "x": 6000,
+              "y": 300
+            },
+            "p2": {
+              "x": 8400,
+              "y": 300
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "m48",
+            "type": "fenetre",
+            "p1": {
+              "x": 1600,
+              "y": 7400
+            },
+            "p2": {
+              "x": 3400,
+              "y": 7400
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "m49",
+            "type": "fenetre",
+            "p1": {
+              "x": 6600,
+              "y": 7400
+            },
+            "p2": {
+              "x": 8600,
+              "y": 7400
+            },
+            "epaisseur": 300
+          },
+          {
+            "id": "m50",
+            "type": "texte",
+            "position": {
+              "x": 1950,
+              "y": 1100
+            },
+            "texte": "Badezimmer",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "m51",
+            "type": "texte",
+            "position": {
+              "x": 6750,
+              "y": 1100
+            },
+            "texte": "Zimmer 1",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "m52",
+            "type": "texte",
+            "position": {
+              "x": 8300,
+              "y": 3800
+            },
+            "texte": "Flur",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "m53",
+            "type": "texte",
+            "position": {
+              "x": 2000,
+              "y": 3800
+            },
+            "texte": "Treppe",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "m54",
+            "type": "texte",
+            "position": {
+              "x": 2650,
+              "y": 6700
+            },
+            "texte": "Zimmer 2",
+            "taille": 2,
+            "angle": 0
+          },
+          {
+            "id": "m55",
+            "type": "texte",
+            "position": {
+              "x": 7450,
+              "y": 6700
+            },
+            "texte": "Zimmer 3",
+            "taille": 2,
+            "angle": 0
+          }
+        ],
+        "symboles": [
+          {
+            "id": "m105",
+            "noeudId": "abf04d89-2a15-408d-8f0f-f52e3d218b36",
+            "position": {
+              "x": 3675,
+              "y": 1500
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m106",
+            "noeudId": "81bd5fa3-9274-4dc8-a8df-5cf53e295f83",
+            "position": {
+              "x": 9725,
+              "y": 800
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m107",
+            "noeudId": "7fe7529a-f1a5-43c5-9554-63c97efc7f17",
+            "position": {
+              "x": 9725,
+              "y": 2600
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m108",
+            "noeudId": "0ebca1a4-154b-4da9-8903-e61ffe42bfd0",
+            "position": {
+              "x": 475,
+              "y": 5500
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m109",
+            "noeudId": "de022d62-d477-4120-856c-1cd668896b2c",
+            "position": {
+              "x": 2650,
+              "y": 7225
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m110",
+            "noeudId": "bef2962d-f4c9-4c99-9d36-7f59c30ce2af",
+            "position": {
+              "x": 4925,
+              "y": 6000
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m111",
+            "noeudId": "a6e25675-423d-4022-9456-1908c5b5d805",
+            "position": {
+              "x": 5075,
+              "y": 6000
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m112",
+            "noeudId": "2712484d-3e4d-4f5f-a6f5-fb57e2e07064",
+            "position": {
+              "x": 9725,
+              "y": 6000
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m113",
+            "noeudId": "45987cf2-b891-4cfe-953f-c94106bc1545",
+            "position": {
+              "x": 7450,
+              "y": 7225
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m114",
+            "noeudId": "cdcec2e1-4b39-4cef-a0b4-60d51238d732",
+            "position": {
+              "x": 475,
+              "y": 2500
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m115",
+            "noeudId": "ed64a4e9-0e16-44dd-b6c9-1e412619b4c5",
+            "position": {
+              "x": 9200,
+              "y": 4325
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m121",
+            "noeudId": "d6c5bd0a-c223-46d9-9b8b-d63c3293f11b",
+            "position": {
+              "x": 1200,
+              "y": 3275
+            },
+            "rotation": 90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m122",
+            "noeudId": "03b48c63-7f31-46bc-9b03-334345c16ec6",
+            "position": {
+              "x": 9725,
+              "y": 3800
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m123",
+            "noeudId": "0db8a44a-78a7-4d33-9c3f-7819ce5899a6",
+            "position": {
+              "x": 6900,
+              "y": 3800
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m124",
+            "noeudId": "a2534d48-d117-4ce2-b7b4-c33de0d2be52",
+            "position": {
+              "x": 2300,
+              "y": 3125
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m125",
+            "noeudId": "ded01719-6f01-4402-bd22-0710ca8c6af1",
+            "position": {
+              "x": 1950,
+              "y": 1900
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m126",
+            "noeudId": "736a36c1-be30-4324-9619-6098c0858520",
+            "position": {
+              "x": 4950,
+              "y": 3125
+            },
+            "rotation": -90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m127",
+            "noeudId": "337c8070-8ccc-444e-b46e-45873bafb492",
+            "position": {
+              "x": 9725,
+              "y": 1700
+            },
+            "rotation": 180,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m128",
+            "noeudId": "595a1a13-a872-43f4-96de-0a1d8e8e0b33",
+            "position": {
+              "x": 6750,
+              "y": 1900
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m129",
+            "noeudId": "c5d49486-8b10-4b03-90fe-2ed47b2e1964",
+            "position": {
+              "x": 3650,
+              "y": 4475
+            },
+            "rotation": 90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m130",
+            "noeudId": "c7996678-0da7-441b-a398-c190e61b306d",
+            "position": {
+              "x": 2650,
+              "y": 5900
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m131",
+            "noeudId": "6c98fc1a-3f51-4919-b694-2c17d6bffbcc",
+            "position": {
+              "x": 6350,
+              "y": 4475
+            },
+            "rotation": 90,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          },
+          {
+            "id": "m132",
+            "noeudId": "0267e049-8c40-4544-a20c-bcc25adfd0a4",
+            "position": {
+              "x": 7450,
+              "y": 5900
+            },
+            "rotation": 0,
+            "texte": "auto",
+            "miroirH": false,
+            "miroirV": false,
+            "couleur": "",
+            "verrouille": false
+          }
+        ],
+        "echelle": {
+          "automatique": true,
+          "valeur": 50,
+          "hauteurSymboles": 5
+        },
+        "lettrer": true,
+        "numeroter": true,
+        "feuille": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "libres": []
+  }
+}
