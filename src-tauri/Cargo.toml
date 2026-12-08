@@ -1,0 +1,38 @@
+[package]
+name = "unipos-plan"
+version = "1.0.37"
+description = "Schémas unifilaires et plans de position (RGIE belge)"
+authors = ["Randy Billa"]
+license = "AGPL-3.0-or-later"
+edition = "2021"
+rust-version = "1.77.2"
+
+# La bibliothèque sert aussi à la future version Android.
+[lib]
+name = "unipos_plan_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+
+# Mises à jour automatiques (24/11/2026) : sur l'ordinateur seulement (Android : voir src/config/mises-a-jour.ts).
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-updater = "2"
+minisign-verify = "0.2"
+base64 = "0.22"
+semver = "1"
+
+[profile.release]
+# Programme plus petit et plus rapide pour la version distribuée.
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

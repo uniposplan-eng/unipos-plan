@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Type de fichier propre aux dossiers UniPos Plan (*.unipos), pour que le double-clic les
+     ouvre dans le logiciel sans qu'il se déclare pour tous les fichiers JSON. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-unipos">
+    <comment>Dossier UniPos Plan</comment>
+    <comment xml:lang="fr">Dossier UniPos Plan</comment>
+    <comment xml:lang="nl">UniPos Plan-dossier</comment>
+    <comment xml:lang="de">UniPos-Plan-Dossier</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.unipos"/>
+    <glob pattern="*.UNIPOS"/>
+  </mime-type>
+</mime-info>
