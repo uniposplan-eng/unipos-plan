@@ -1,0 +1,10 @@
+{
+  "modele": "Xenova/multilingual-e5-small",
+  "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "taille": 118308185,
+  "empreinte": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+  "morceaux": [
+    "modele-1.bin",
+    "modele-2.bin"
+  ]
+}
