@@ -1,0 +1,5558 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+   Copyright (C) 2026 Randy Billa
+
+   Styles de l'éditeur : onglets, barres de gros boutons, schéma, propriétés, onglet Document. */
+
+:root {
+  --orange: #f97316;
+  --orange-fond: #fff1e6;
+  --schema-fond: #ffffff;
+  --schema-trait: #111827;
+  --selection: #1d4ed8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --orange: #fb923c;
+    --orange-fond: #3a2412;
+  }
+}
+
+.editeur {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  /* Tablette : rien sous la barre d’état (heure, batterie) ni sous la barre de navigation. */
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+.barre-boutons button.icone,
+.proprietes-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: none;
+  color: var(--texte);
+  font-size: 0.88rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.barre-boutons button.icone:hover:not(:disabled),
+.onglets-annuler button:hover:not(:disabled),
+.proprietes-actions button:hover:not(:disabled) {
+  border-color: var(--bord-fort);
+  background: var(--surface-2);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+button.icone {
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+}
+
+.separateur {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: var(--bord);
+}
+
+.onglets-principaux {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--bord);
+}
+
+/* Les onglets défilent dans leur zone ; « Annuler » et « Rétablir » restent toujours à côté (Linux, 25/12/2026). */
+.onglets-liste {
+  display: flex;
+  gap: inherit;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.onglets-principaux button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 9px 14px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--texte-2);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.onglets-principaux button[aria-current='page'] {
+  border-bottom-color: var(--accent);
+  color: var(--texte);
+}
+
+.onglets-principaux button small {
+  color: var(--texte-3);
+  font-size: 0.72rem;
+}
+
+/* Annuler / Rétablir : au bout de la ligne d'onglets, comme dans les logiciels de schéma. */
+.onglets-annuler {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  padding-left: 12px;
+  flex: none;
+}
+
+.onglets-annuler button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  font-weight: 600;
+  border: 1px solid var(--bord);
+  border-radius: 7px;
+  background: none;
+  color: var(--texte);
+  cursor: pointer;
+  width: auto;
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 1360px) {
+  .onglets-annuler button span {
+    display: none;
+  }
+}
+
+@media (max-width: 1160px) {
+  .onglets-principaux {
+    gap: 0;
+    padding: 0 4px;
+  }
+
+  .onglets-principaux button {
+    padding: 9px 7px 8px;
+    font-size: 0.92em;
+  }
+}
+
+/* ----- Barre de gros boutons (une par onglet) ----- */
+
+.onglet-avec-barre {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  container-type: inline-size;
+}
+
+/* Ce qui ne tient pas sur une ligne passe dessous, à toutes les largeurs (essai du 16/11/2026 sur un
+   écran de 904 px, comme le Fold ouvert : les guides de l'onglet Extra étaient cachés à droite). */
+.barre-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  align-items: stretch;
+  padding: 4px 6px;
+  overflow-x: auto;
+  background: var(--surface);
+  border-bottom: 1px solid var(--bord);
+}
+
+.barre-boutons > * {
+  flex-shrink: 0;
+}
+
+.groupe-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+  border-right: 1px solid var(--bord);
+}
+
+.groupe-boutons:last-child {
+  border-right: 0;
+}
+
+.groupe-droite {
+  margin-left: auto;
+  border-left: 1px solid var(--bord);
+}
+
+.barre-boutons .gros-bouton {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 64px;
+  height: 56px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: none;
+  color: var(--texte);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.barre-boutons .gros-bouton:hover:not(:disabled) {
+  border-color: var(--bord-fort);
+  background: var(--surface-2);
+}
+
+/* Mode en cours (Dessiner, Sélectionner, Déplacer) : fond bleu clair. */
+.barre-boutons .gros-bouton[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+  color: var(--accent);
+}
+
+.petits-boutons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.barre-boutons .petits-boutons button.icone {
+  width: 30px;
+  height: 26px;
+}
+
+.barre-boutons .case {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.zoom input[type='range'] {
+  width: 110px;
+  accent-color: var(--accent);
+}
+
+/* Côte à côte (16/11/2026) : barre resserrée, icônes seules et cases sur deux lignes en petit, pour
+   laisser la place aux deux dessins. Le bouton « Affichage » n'apparaît que s'il faut y ranger les cases. */
+.bouton-affichage {
+  display: none !important;
+}
+
+.barre-compacte {
+  padding: 2px 4px;
+}
+
+.barre-compacte .groupe-boutons {
+  padding: 0 4px;
+}
+
+.barre-compacte .gros-bouton {
+  min-width: 40px;
+  height: 40px;
+  padding: 2px 4px;
+}
+
+.barre-compacte .gros-bouton span {
+  display: none;
+}
+
+.barre-compacte .cases-plan {
+  grid-template-columns: repeat(3, auto);
+  gap: 0 10px;
+  font-size: 0.74rem;
+}
+
+@container (max-width: 1180px) {
+  .barre-compacte .cases-plan {
+    display: none;
+  }
+
+  .barre-compacte .bouton-affichage {
+    display: inline-flex !important;
+  }
+}
+
+/* Côte à côte sur un écran étroit : sans le curseur de zoom (ses deux loupes restent), la barre tient
+   sur une ligne avec « Relier » et « Recoller » (22/12/2026). */
+@container (max-width: 860px) {
+  .barre-compacte .zoom input[type='range'] {
+    display: none;
+  }
+}
+
+/* Barre normale (22/12/2026, boutons « Relier » et « Recoller » en plus) : les cases passent dans
+   « Affichage » plutôt que de mettre la barre sur deux lignes. */
+@container (max-width: 1580px) {
+  .barre-plan .cases-plan {
+    display: none;
+  }
+
+  .barre-plan .bouton-affichage {
+    display: inline-flex !important;
+  }
+}
+
+/* Les mots néerlandais sont un peu plus longs. */
+@container (max-width: 1620px) {
+  .barre-plan:lang(nl) .cases-plan {
+    display: none;
+  }
+
+  .barre-plan:lang(nl) .bouton-affichage {
+    display: inline-flex !important;
+  }
+}
+
+/* Tablette couchée, petit portable : boutons un peu plus serrés, zoom par ses deux loupes. */
+@container (max-width: 1300px) {
+  .barre-plan .gros-bouton {
+    min-width: 54px;
+    padding: 4px;
+  }
+
+  .barre-plan .groupe-boutons {
+    padding: 0 5px;
+  }
+
+  .barre-plan .zoom input[type='range'] {
+    display: none;
+  }
+}
+
+/* Au doigt, toujours dans « Affichage » : sur deux lignes, les cases de 22 px faisaient une barre de
+   61 px sur la tablette couchée, et elles étaient petites à toucher (essai du 16/11/2026). */
+@media (pointer: coarse) {
+  .barre-compacte .cases-plan {
+    display: none;
+  }
+
+  .barre-compacte .bouton-affichage {
+    display: inline-flex !important;
+  }
+}
+
+.menu-affichage {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 240px;
+  padding: 6px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--ombre-forte);
+}
+
+.menu-affichage .case {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 8px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* Fenêtre étroite (tablette) : les gros boutons ne gardent que leur icône (nom en infobulle). */
+@container (max-width: 900px) {
+  /* Ce qui ne tient pas sur une ligne passe dessous, au lieu d'être caché hors de l'écran (tablette
+     debout, 15/11/2026 : « Tout voir » coupé et le zoom invisible). */
+  .barre-boutons {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .barre-boutons .gros-bouton {
+    min-width: 42px;
+  }
+
+  .barre-boutons .gros-bouton span {
+    display: none;
+  }
+}
+
+/* Écran tactile jusqu'à 1100 px (Fold ouvert : 904 px) : icônes seules aussi, sinon les barres
+   prenaient trois lignes (essai du 16/11/2026). Le nom reste dans la bulle (stylet, appui long). */
+@media (pointer: coarse) {
+  @container (max-width: 1100px) {
+    .barre-boutons .gros-bouton {
+      min-width: 42px;
+    }
+
+    .barre-boutons .gros-bouton span {
+      display: none;
+    }
+  }
+}
+
+/* Barre du bas : ce qu'il faut faire, et la case « Nom du circuit sur schéma » à droite. */
+.barre-bas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  padding: 3px 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--bord);
+  color: var(--texte-2);
+  font-size: 0.82rem;
+}
+
+.barre-bas > .aide-bas,
+.barre-bas > .mode-dessin {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Écran étroit (Fold, tablette debout) : la phrase d'aide passe sur deux lignes au lieu d'être
+   coupée (« … »), surtout en allemand et en néerlandais (essai des écrans du 9/11/2026). La barre
+   garde la hauteur de deux lignes : le dessin ne bouge pas quand la phrase change. Jusqu'à 1400 points :
+   la tablette couchée (1280) coupait encore une phrase allemande du plan. */
+@media (max-width: 1400px) {
+  .barre-bas {
+    min-height: 40px;
+  }
+  .barre-bas > .aide-bas,
+  .barre-bas > .mode-dessin {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    line-height: 1.25;
+  }
+}
+/* Tablette en écran partagé (un tiers : 550 points) : trois lignes pour les phrases allemandes. */
+@media (max-width: 700px) {
+  /* La phrase prend toute la largeur ; mesures, feuille et échelle passent dessous. */
+  .barre-bas {
+    flex-wrap: wrap;
+  }
+  .barre-bas > .aide-bas,
+  .barre-bas > .mode-dessin {
+    flex-basis: 100%;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+
+.barre-bas > .case {
+  flex-shrink: 0;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.contenu-onglet {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ----- Onglet schéma ----- */
+
+.onglet-schema {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+/* Schéma et plan : panneau des propriétés fermé au départ, ouvert par le bouton de la colonne de droite. */
+.proprietes-cadre {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  min-height: 0;
+}
+
+.proprietes-cadre > .proprietes {
+  flex: 1;
+}
+
+.proprietes-fermer {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+}
+
+.proprietes-cadre .proprietes h2 {
+  padding-right: 34px;
+}
+
+/* Volet replié du multifilaire : posé sur le dessin tant qu'un appareil est choisi, la feuille ne bouge pas. */
+.onglet-multi .onglet-schema {
+  position: relative;
+}
+
+.proprietes-cadre.par-dessus {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  max-width: 85%;
+  background: var(--surface);
+  box-shadow: -4px 0 14px rgba(0, 0, 0, 0.18);
+}
+
+/* Peu de place (écran partagé de la tablette, 546 à 682 px ; essai des écrans de la nuit du 16/11/2026) :
+   bibliothèque et panneau côte à côte ne laissaient que 13 px au plan et au schéma, leurs boutons de
+   zoom passaient sous le panneau. Le panneau se pose alors par-dessus le dessin, qui garde sa place. */
+@container (max-width: 739px) {
+  .onglet-schema {
+    position: relative;
+  }
+
+  .onglet-schema > .proprietes-cadre {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    max-width: 85%;
+    background: var(--surface);
+    box-shadow: -4px 0 14px rgba(0, 0, 0, 0.18);
+  }
+}
+
+.proprietes-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 40px;
+  padding-top: 8px;
+  background: var(--surface);
+  border-left: 1px solid var(--bord);
+}
+
+.palette {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--bord);
+}
+
+/* Colonne d'icônes des catégories */
+.palette-rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 3px;
+  width: 52px;
+  padding: 8px 5px;
+  /* Les icônes rapetissent pour tenir dans la hauteur ; sinon on fait défiler sans barre visible
+     (une barre de défilement mangerait la moitié de la largeur et couperait les icônes). */
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  border-right: 1px solid var(--bord);
+  background: var(--surface-2);
+}
+
+.palette-rail button {
+  display: flex;
+  flex: 0 1 38px;
+  min-height: 26px;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--texte-2);
+  cursor: pointer;
+}
+
+.palette-rail button:hover {
+  border-color: var(--bord-fort);
+  background: var(--surface);
+}
+
+.palette-rail button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+  color: var(--accent);
+}
+
+.palette-rail-icone {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--schema-trait);
+}
+
+.palette-rail button[aria-pressed='true'] .palette-rail-icone {
+  color: var(--accent);
+}
+
+.palette-rail-icone svg {
+  max-width: 34px;
+  max-height: min(28px, calc(100% - 4px));
+}
+
+/* Symboles copiés et Favoris : en bas de la colonne, avec leur nombre */
+.palette-rail button.palette-rail-recueil {
+  position: relative;
+}
+
+.palette-rail-recueil[aria-label='Symboles copiés'] {
+  margin-top: 6px;
+}
+
+.palette-rail-nombre {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  min-width: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 650;
+  line-height: 15px;
+  text-align: center;
+}
+
+/* Nom de la catégorie au survol d'une icône */
+.palette-bulle {
+  position: fixed;
+  z-index: 30;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--texte);
+  color: var(--surface);
+  font-size: 0.8rem;
+  /* Sur une ligne, sauf un nom trop long pour la place jusqu’au bord de l’écran (largeur limitée
+     dans Palette.tsx) : tablette en écran partagé, mots longs (essai du 9/11/2026). */
+  width: max-content;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* Panneau de la catégorie choisie : recherche et liste des symboles */
+.palette-panneau {
+  display: flex;
+  flex-direction: column;
+  width: 210px;
+  min-height: 0;
+}
+
+.palette-entete {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  margin: 10px 6px 4px 10px;
+}
+
+.palette-recherche {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.palette-defilement {
+  flex: 1;
+  min-height: 0;
+  padding: 0 6px 8px;
+  overflow-y: auto;
+}
+
+/* Liste des symboles : grands dessins sans texte, séparés par des traits fins ;
+   un trait plus marqué entre deux familles. */
+.palette-groupe {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.palette-groupe + .palette-groupe {
+  border-top: 2px solid var(--bord-fort);
+}
+
+.palette-ligne {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--bord);
+}
+
+.palette-groupe .palette-ligne:last-child {
+  border-bottom: none;
+}
+
+.palette-dessin {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 54px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--schema-trait);
+  cursor: pointer;
+}
+
+/* Mes symboles (ajoutés par l'utilisateur) : un petit point bleu dans le coin. */
+.palette-dessin.palette-perso {
+  position: relative;
+}
+
+.palette-dessin.palette-perso::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.fenetre-mon-symbole .question-choix > span:first-child {
+  min-width: 7em;
+}
+
+.fenetre-mon-symbole .question-choix input:not([type='checkbox']),
+.fenetre-mon-symbole .question-choix select {
+  flex: 1;
+  min-width: 0;
+}
+
+.fenetre-mon-symbole .aide-fenetre {
+  padding: 0 16px;
+}
+
+.palette-dessin:has(.palette-legende) {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.palette-dessin-svg {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.palette-legende {
+  color: var(--texte-2);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.palette-dessin svg {
+  max-width: 100%;
+  max-height: 64px;
+  height: auto;
+  background: none !important;
+}
+
+.palette-dessin:hover {
+  background: var(--surface-2);
+}
+
+.palette-dessin.choisi {
+  border-color: var(--orange);
+  background: var(--orange-fond);
+}
+
+/* La ligne dont une variante est choisie est marquée d'un filet orange. */
+.palette-ligne.choisie {
+  box-shadow: inset 3px 0 0 var(--orange);
+}
+
+/* Dossier des symboles rares (fusibles, parafoudres…) : une case, ses symboles s'ouvrent à droite. */
+.palette-dossier {
+  color: var(--texte-2);
+}
+
+.palette-fleche-dossier {
+  flex: none;
+  align-self: center;
+  width: 22px;
+  color: var(--texte-2);
+  pointer-events: none;
+}
+
+.palette-fleche {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  border: none;
+  border-radius: 5px;
+  background: none;
+  color: var(--texte-2);
+  cursor: pointer;
+}
+
+/* Écran tactile : flèche plus large, assez pour le doigt (22 points ≈ 4 mm sur le Fold ; essai
+   des écrans du 9/11/2026). La flèche des dossiers suit, pour garder l'alignement. */
+@media (pointer: coarse) {
+  .palette-fleche,
+  .palette-fleche-dossier {
+    width: 34px;
+  }
+}
+
+/* Flèche qui ouvre la suite d'un tiroir (demande du 6/12/2026 : on la ratait et on posait le câble
+   au lieu d'ouvrir la suite). Au survol, elle s'entoure de bleu comme un dessin, en plus marqué, et
+   la flèche grossit ; ouverte, elle reste bleue. */
+.palette-fleche:hover {
+  background: var(--accent-fond);
+  color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.palette-fleche:hover svg {
+  transform: scale(1.3);
+  stroke-width: 3;
+}
+
+.palette-fleche[aria-expanded='true'] {
+  background: var(--accent-fond);
+  color: var(--accent);
+}
+
+/* 2e colonne grise : les variantes de la ligne ouverte, posée sur le bord du schéma */
+.palette-variantes {
+  position: absolute;
+  z-index: 25;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 210px;
+  overflow-y: auto;
+  border-right: 1px solid var(--bord-fort);
+  background: var(--surface-2);
+  box-shadow: 4px 0 12px rgb(0 0 0 / 12%);
+}
+
+.palette-variantes ul {
+  margin: 0;
+  padding: 4px 6px;
+  list-style: none;
+}
+
+.palette-variantes li {
+  display: flex;
+  border-bottom: 1px solid var(--bord);
+}
+
+.palette-variantes li:last-child {
+  border-bottom: none;
+}
+
+.palette-variantes .palette-dessin:hover {
+  background: var(--surface);
+}
+
+/* Essai du 11/11/2026 : choix de l'affichage, titres, tiroirs réglables. */
+.palette-affichage {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  margin: 0 6px 4px 10px;
+}
+
+.palette-affichage button {
+  flex: 1;
+  height: 26px;
+}
+
+.palette-affichage button[aria-pressed='true'] {
+  background: var(--surface-2);
+  color: var(--accent);
+  outline: 1px solid var(--accent);
+}
+
+.palette-titre {
+  margin: 4px 4px 2px;
+  font-size: 0.95rem;
+}
+
+.palette-titre-groupe {
+  margin: 10px 4px 2px;
+  color: var(--texte-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.palette-complet .palette-groupe + .palette-groupe {
+  border-top: none;
+}
+
+.palette-complet .palette-dessin .palette-legende {
+  color: var(--texte);
+}
+
+.palette-reglages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 6px;
+  padding: 2px 4px 8px;
+}
+
+.palette-reglages label {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  color: var(--texte-2);
+  font-size: 0.7rem;
+}
+
+.palette-reglages label.large {
+  grid-column: 1 / -1;
+}
+.palette-reglages select {
+  min-width: 0;
+  height: 30px;
+  font-size: 0.85rem;
+}
+
+.palette-elements {
+  margin: 0;
+  padding: 0 0 4px 8px;
+  list-style: none;
+}
+
+.palette-elements button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: none;
+  color: var(--texte);
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Nom à côté du dessin (texte écrit directement dans le bouton) : un mot trop long pour la
+   colonne (texte d'Android à 160 % : « communication », essai sur la tablette du 9/11/2026) se
+   coupe au lieu de déborder. */
+.palette-elements button {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.palette-elements button:hover {
+  background: var(--surface-2);
+}
+
+.palette-elements button.choisi {
+  border-color: var(--orange);
+  background: var(--orange-fond);
+}
+
+.palette-apercu {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 34px;
+  border-radius: 5px;
+  background: var(--schema-fond);
+  color: var(--schema-trait);
+}
+
+.palette-apercu svg {
+  max-width: 50px;
+  max-height: 30px;
+}
+
+.palette-vide {
+  padding: 16px;
+  color: var(--texte-3);
+  font-size: 0.85rem;
+}
+
+.zone-schema {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mode-dessin {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--orange-fond);
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.canevas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--schema-fond);
+  color: var(--schema-trait);
+  cursor: grab;
+}
+
+.canevas-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+}
+
+.canevas .etiquette {
+  fill: currentColor;
+  font-family: 'Inter Variable', Inter, Arial, sans-serif;
+}
+
+.valeur-modifiable {
+  cursor: pointer;
+}
+
+.valeur-modifiable:hover {
+  fill: var(--orange);
+  text-decoration: underline;
+}
+
+.symbole-schema {
+  cursor: pointer;
+}
+
+.zone-clic {
+  fill: transparent;
+  stroke: none;
+}
+
+.symbole-schema:hover .zone-clic {
+  fill: rgb(29 78 216 / 0.06);
+}
+
+.symbole-schema.selectionne {
+  color: var(--selection);
+}
+
+.symbole-schema.selectionne .zone-clic {
+  fill: rgb(29 78 216 / 0.1);
+  stroke: var(--selection);
+  stroke-width: 0.2;
+  stroke-dasharray: 0.8 0.5;
+}
+
+/* Côte à côte : disjoncteurs où mettre les symboles choisis sur le plan, et leur étiquette. */
+.symbole-schema.cible-ajout .zone-clic {
+  fill: rgb(249 115 22 / 0.12);
+  stroke: var(--orange);
+  stroke-width: 0.3;
+  animation: cible-ajout 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes cible-ajout {
+  to {
+    fill: rgb(249 115 22 / 0.3);
+  }
+}
+
+.marque-ajout {
+  cursor: pointer;
+}
+
+.marque-ajout rect {
+  fill: #c2410c;
+}
+
+.marque-ajout text {
+  fill: #fff;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .symbole-schema.cible-ajout .zone-clic {
+    animation: none;
+  }
+}
+
+.canevas-dessin .symbole-schema {
+  cursor: default;
+}
+
+.emplacement {
+  fill: var(--orange);
+  stroke: #fff;
+  stroke-width: 0.25;
+  cursor: copy;
+}
+
+.emplacement:hover {
+  fill: #c2410c;
+}
+
+.emplacement-libre {
+  fill: #fdba74;
+}
+
+/* Symbole pris et glissé (16/11/2026) : sa branche pâlit, son dessin suit le pointeur, et le point
+   orange où il irait si on le lâchait grossit et s'entoure de bleu. */
+.canevas-traine,
+.canevas-traine .symbole-schema {
+  cursor: grabbing;
+}
+
+/* Pâli par la transparence des traits et des remplissages, pas par « opacity » : sur la tablette, avec
+   un gros dossier (1 038 symboles, 2 375 points orange), « opacity » faisait retrier tout le dessin à
+   chaque mouvement du doigt (40 mouvements en 4,5 à 5,7 s au lieu de 2,8 s, essai du 6/12/2026). */
+.symbole-schema.symbole-pris {
+  stroke-opacity: 0.35;
+  fill-opacity: 0.35;
+}
+
+/* Symbole sous le pointeur où irait celui qu'on glisse (disjoncteur : au bout de son circuit). */
+.symbole-schema.cible-depot .zone-clic {
+  fill: rgb(249 115 22 / 0.25);
+  stroke: var(--orange);
+  stroke-width: 0.4;
+}
+
+.symbole-fantome {
+  color: var(--selection);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.emplacement.emplacement-proche {
+  fill: #c2410c;
+  stroke: var(--selection);
+  stroke-width: 0.5;
+}
+
+/* ----- Panneau des propriétés ----- */
+
+.proprietes {
+  min-height: 0;
+  padding: 14px 16px 24px;
+  overflow-y: auto;
+  background: var(--surface);
+  border-left: 1px solid var(--bord);
+}
+
+.proprietes h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.proprietes .aide {
+  color: var(--texte-2);
+  font-size: 0.88rem;
+}
+
+.pastille-orange {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--orange-fond);
+  color: var(--orange);
+  font-weight: 600;
+}
+
+kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-size: 0.8em;
+}
+
+.repere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.badge-circuit,
+.badge-branche {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge-circuit {
+  background: var(--accent-fond);
+  color: var(--accent);
+}
+
+.badge-branche {
+  background: var(--orange-fond);
+  color: var(--orange);
+}
+
+.proprietes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 6px;
+}
+
+.proprietes-actions button {
+  height: 30px;
+  padding: 0 8px;
+  border-color: var(--bord);
+  font-size: 0.82rem;
+}
+
+.proprietes-actions .danger {
+  color: #dc2626;
+}
+
+/* Grille des propriétés : groupes repliables, deux colonnes nom | valeur */
+.grille-groupe {
+  margin-top: 10px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.grille-titre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 0;
+  background: var(--surface-2);
+  color: var(--texte);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.grille-chevron {
+  flex: none;
+  transition: transform 0.15s;
+}
+
+.grille-titre[aria-expanded='true'] .grille-chevron {
+  transform: rotate(90deg);
+}
+
+.grille {
+  padding: 2px 8px 4px;
+}
+
+.grille .formulaire-options {
+  gap: 0;
+}
+
+.grille .option {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 4px;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--bord);
+}
+
+.grille .champ:last-child .option,
+.grille > .option:last-child {
+  border-bottom: none;
+}
+
+.grille .option > .suggestions {
+  grid-column: 1 / -1;
+}
+
+.grille .option select,
+.grille .option input[type='text'],
+.grille .option input[type='number'] {
+  min-height: 28px;
+  padding: 3px 6px;
+}
+
+/* Case à cocher : le nom à gauche, la case à droite */
+.grille .option-case {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  color: var(--texte-2);
+  font-size: 0.82rem;
+}
+
+.grille fieldset.option {
+  display: block;
+}
+
+/* Valeur différente de la valeur par défaut : en gras */
+.grille .champ.modifiee .option > span,
+.grille .champ.modifiee .option > label,
+.grille .champ.modifiee .option-case,
+.grille .champ.modifiee input,
+.grille .champ.modifiee select,
+.grille .champ.modifiee legend {
+  color: var(--texte);
+  font-weight: 700;
+}
+
+/* Valeur calculée par le programme : grisée */
+.grille .lecture-seule output {
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--texte-3);
+  font-size: 0.85rem;
+}
+
+.proprietes-groupe {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--bord);
+}
+
+.proprietes-groupe h3 {
+  margin: 0 0 10px;
+  color: var(--texte-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.option-valeur {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.option-valeur input {
+  flex: 1;
+}
+
+.unite {
+  color: var(--texte-3);
+  font-size: 0.85rem;
+}
+
+.suggestions button.choisie {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ----- Fenêtre de modification d'une valeur ----- */
+
+.voile-editeur {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.editeur-valeur {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--ombre-forte);
+}
+
+.editeur-valeur h3 {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.editeur-saisie {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.editeur-saisie input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.editeur-saisie button,
+.editeur-choix button {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 6px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+
+.editeur-choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.editeur-liste {
+  flex-direction: column;
+}
+
+.editeur-choix button.choisie {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.editeur-note {
+  margin: 0;
+  color: var(--texte-3);
+  font-size: 0.76rem;
+}
+
+/* ----- Onglets Document et Extra ----- */
+
+.onglet-avec-barre > .onglet-document {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
+.onglet-document,
+.onglet-extra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  flex: 1;
+  align-content: start;
+  gap: 16px;
+  min-height: 0;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.carte-doc {
+  padding: 16px 18px;
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+
+.carte-doc h2 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+/* Trois colonnes au plus ; moins quand le texte d'Android est agrandi (130 ou 160 % :
+   « Auswählen… » coupé dans des colonnes trop étroites, essai sur la tablette du 9/11/2026). Au
+   moins 100 points par colonne, multipliés par l'agrandissement du texte (--zoom-texte, main.tsx). */
+.grille-doc {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(calc(100px * var(--zoom-texte, 1)), calc((100% - 24px) / 3)), 1fr));
+  gap: 10px 12px;
+}
+
+.champ-doc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--texte-2);
+  font-size: 0.82rem;
+}
+
+.champ-large {
+  grid-column: span 2;
+}
+
+.case-doc {
+  flex-direction: row;
+  align-items: center;
+  grid-column: 1 / -1;
+  color: var(--texte);
+  font-size: 0.9rem;
+}
+
+.champ-doc input,
+.champ-doc select,
+.champ-doc textarea {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 0.9rem;
+}
+
+.case-doc input {
+  width: auto;
+  min-height: 0;
+}
+
+.aide-champ {
+  color: var(--texte-3);
+}
+
+.note-rgie {
+  margin: 12px 0 0;
+  color: var(--texte-3);
+  font-size: 0.8rem;
+}
+
+/* ----- Journal des modifications (onglet Document) ----- */
+
+.journal h3 {
+  margin: 8px 0 6px;
+  font-size: 0.92rem;
+}
+
+.journal .bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.journal .journal-version {
+  width: 90px;
+}
+
+.journal .journal-date {
+  width: 150px;
+}
+
+.tableau-mesures {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.tableau-mesures th,
+.tableau-mesures td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--bord);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tableau-mesures th {
+  color: var(--texte-2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tableau-mesures input,
+.tableau-mesures select {
+  width: 100%;
+  min-width: 80px;
+  min-height: 28px;
+  padding: 3px 6px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 0.86rem;
+}
+
+/* ----- Messages ----- */
+
+.message {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  display: flex;
+  gap: 10px;
+  max-width: min(520px, calc(100vw - 36px));
+  padding: 10px 10px 10px 14px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--ombre-forte);
+  font-size: 0.88rem;
+}
+
+/* Nouvelle version prête (BandeauMiseAJour.tsx) : en bas à gauche, le message habituel est à droite. */
+.bandeau-mise-a-jour {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 29;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  max-width: min(520px, calc(100vw - 36px));
+  padding: 10px 10px 10px 14px;
+  border: 1px solid var(--accent, #2563eb);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--ombre-forte);
+  font-size: 0.88rem;
+}
+
+.bandeau-mise-a-jour p {
+  flex: 1 1 220px;
+  margin: 0;
+}
+
+.message p {
+  margin: 2px 0;
+}
+
+.message-erreur {
+  border-color: #dc2626;
+}
+
+@media (max-width: 1100px) {
+  .onglet-schema {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .proprietes-cadre {
+    width: 270px;
+  }
+}
+
+@media (max-width: 760px) {
+  .onglet-document,
+  .onglet-extra {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .grille-doc {
+    grid-template-columns: repeat(auto-fill, minmax(max(calc(100px * var(--zoom-texte, 1)), calc((100% - 12px) / 2)), 1fr));
+  }
+}
+
+/* ----- Menu du clic droit ----- */
+
+.menu-rapide {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  overflow-y: auto;
+  border: 1px solid var(--bord-fort);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--ombre-forte);
+  font-size: 0.86rem;
+}
+
+.menu-rapide h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.menu-rapide h4 {
+  margin: 0 0 4px;
+  color: var(--texte-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.menu-rapide section {
+  padding-top: 6px;
+  border-top: 1px solid var(--bord);
+}
+
+.menu-saisie {
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  margin-top: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--bord);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+}
+
+.menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.menu-actions button,
+.menu-ligne {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--bord);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--texte);
+  cursor: pointer;
+}
+
+.menu-actions button:hover:not(:disabled),
+.menu-ligne:hover {
+  background: var(--surface-2);
+}
+
+.menu-ligne {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+/* Texte long (« Domotique : ce bouton commande… (1) » en allemand) : à la ligne dans le bouton, qui
+   grandit, au lieu de déborder sur la case du dessous (essai sous Linux du 6/12/2026). */
+.menu-ligne {
+  height: auto;
+  min-height: 30px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  text-align: left;
+}
+
+.menu-ligne > svg {
+  flex: none;
+}
+
+.menu-domotique {
+  display: grid;
+  gap: 4px;
+}
+
+.menu-cases {
+  display: grid;
+  gap: 5px;
+}
+
+.danger {
+  color: #dc2626 !important;
+}
+
+/* ----- Fiche au survol dans la bibliotheque ----- */
+
+.carte-survol {
+  position: fixed;
+  z-index: 15;
+  width: 290px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--ombre-forte);
+  pointer-events: none;
+  font-size: 0.85rem;
+}
+
+.carte-survol h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.carte-survol .carte-survol-dessin {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 8px;
+  padding: 6px;
+  border-radius: 7px;
+  background: var(--schema-fond);
+  color: var(--schema-trait);
+}
+
+.carte-survol .carte-survol-dessin svg {
+  max-width: 100%;
+  max-height: 120px;
+}
+
+.carte-survol ul {
+  margin: 0 0 6px;
+  padding-left: 18px;
+  color: var(--texte-2);
+}
+
+.carte-survol .carte-survol-aide {
+  margin: 6px 0 0;
+  color: var(--texte-3);
+  font-size: 0.78rem;
+}
+
+/* Bulle au survol d'un symbole du schéma : ce que c'est, son circuit, ses caractéristiques. */
+.bulle-symbole {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: var(--ombre-forte);
+  color: var(--texte);
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+
+.bulle-symbole span {
+  color: var(--texte-2);
+}
+
+.bulle-symbole .bulle-symbole-valeurs {
+  color: var(--texte);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Onglet Imprimer : options à gauche, aperçu des pages à droite */
+.onglet-imprimer {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.imprimer-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 14px 16px 24px;
+  overflow-y: auto;
+  border-right: 1px solid var(--bord);
+  background: var(--surface);
+}
+
+.imprimer-options h2 {
+  margin: 8px 0 2px;
+  font-size: 0.95rem;
+}
+
+.imprimer-options .aide {
+  margin: 0 0 4px 24px;
+  color: var(--texte-3);
+  font-size: 0.78rem;
+}
+
+.imprimer-choix {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: 24px;
+}
+
+.imprimer-apercu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  min-height: 0;
+  padding: 16px 24px 32px;
+  overflow-y: auto;
+  background: var(--surface-2);
+  /* Sa hauteur sert à la taille des pages (grand écran, 17/11/2026). */
+  container-type: size;
+}
+
+.imprimer-nombre {
+  margin: 0;
+  color: var(--texte-2);
+  font-size: 0.85rem;
+}
+
+/* Schéma multifilaire à l'écran : les feuilles de l'impression, agrandies au besoin. */
+.vue-multifilaire {
+  align-items: safe center;
+  flex: 1;
+  overflow: auto;
+}
+
+.feuille-multifilaire {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(100% * var(--zoom-multifilaire, 1));
+}
+
+.feuille-multifilaire .imprimer-page {
+  width: 100%;
+}
+
+/* Fils de phase qui se glissent d'une barre à l'autre : invisibles, sauf au survol et pendant le geste. */
+.prises-phases {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.prises-phases .prise rect {
+  fill: transparent;
+  cursor: ns-resize;
+  pointer-events: all;
+}
+
+.prises-phases .a-cliquer rect {
+  cursor: pointer;
+}
+
+.prises-phases .prise:hover rect,
+.prises-phases .prise.pris rect {
+  fill: rgb(37 99 235 / 14%);
+}
+
+.prise-fantome circle {
+  fill: #ffffff;
+  stroke: #2563eb;
+  stroke-width: 0.3;
+}
+
+.prise-fantome .visee {
+  fill: #2563eb;
+}
+
+.prise-fantome line {
+  stroke: #2563eb;
+  stroke-width: 0.7;
+}
+
+.prise-fantome text {
+  fill: #2563eb;
+  stroke: #ffffff;
+  stroke-width: 0.6;
+  paint-order: stroke;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 3.4px;
+  font-weight: 700;
+}
+
+/* Un geste ne sélectionne pas les mots de la feuille. */
+.feuille-multifilaire:has(.calque-retouches, .prises-phases) {
+  user-select: none;
+}
+
+/* Calque de « Modifier à la main » : invisible, sauf ce qu'on survole ou qui est choisi. */
+.calque-retouches {
+  user-select: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.calque-retouches rect,
+.calque-retouches line {
+  fill: none;
+  stroke: none;
+  stroke-width: 0.3;
+}
+
+.calque-retouches rect[data-cle] {
+  cursor: move;
+  pointer-events: all;
+}
+
+.calque-retouches .calque-depart {
+  cursor: ew-resize;
+}
+
+.calque-retouches .calque-appareil,
+.calque-retouches .calque-ajout {
+  stroke: rgb(37 99 235 / 45%);
+  stroke-dasharray: 1 0.8;
+}
+
+.calque-retouches .calque-texte.cache {
+  fill: rgb(107 114 128 / 25%);
+}
+
+.calque-retouches rect[data-cle]:hover {
+  fill: rgb(37 99 235 / 10%);
+}
+
+.calque-retouches rect[data-cle].choisi {
+  fill: rgb(37 99 235 / 14%);
+  stroke: #2563eb;
+  stroke-dasharray: none;
+}
+
+.calque-retouches .calque-fantome {
+  fill: rgb(37 99 235 / 12%);
+  stroke: #2563eb;
+  pointer-events: none;
+}
+
+.calque-retouches .calque-texte-pris {
+  fill: #2563eb;
+  font-family: Arial, Helvetica, sans-serif;
+  pointer-events: none;
+}
+
+.calque-outil,
+.calque-outil rect[data-cle] {
+  cursor: crosshair;
+}
+
+/* Hauteur fixe : la feuille ne bouge pas quand on choisit autre chose. Trop long : la bande défile de côté. */
+.bande-retouches {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 5px 12px;
+  overflow: auto hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--bord);
+  background: var(--accent-fond);
+  font-size: 0.86rem;
+}
+
+.bande-retouches > .aide {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bande-retouches .bouton {
+  flex-direction: row;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+}
+
+.bande-retouches input[type='text'] {
+  box-sizing: border-box;
+  flex: 0 1 320px;
+  min-width: 150px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+}
+
+.bande-retouches .bouton[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bande-fin {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.vue-multifilaire [data-phases] {
+  cursor: pointer;
+}
+
+.vue-multifilaire [data-phases]:hover {
+  fill: rgb(37 99 235 / 12%);
+}
+
+.vue-multifilaire-vide {
+  max-width: 46em;
+}
+
+.choix-phases-liste {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.choix-phases-liste button {
+  min-height: 34px;
+  border: 1px solid var(--bord);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choix-phases-liste button.choisie {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.pages-plan .languette-multifilaire {
+  margin-left: auto;
+}
+
+/* Étiquettes du coffret : bandes dessinées case par case, cliquables */
+.etiquettes-bandes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.etiquette-bande {
+  display: grid;
+  border: 1.5px solid var(--texte);
+  background: #fff;
+}
+
+.etiquette-case {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 34px;
+  overflow: hidden;
+  border-left: 1px solid #555;
+  color: #111;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.etiquette-case:first-child {
+  border-left: none;
+}
+
+.etiquette-case:hover {
+  background: #eef4ff;
+}
+
+.etiquette-case.choisie {
+  outline: 2px solid var(--accent, #2563eb);
+  outline-offset: -2px;
+  background: #e0ebff;
+}
+
+.etiquette-saisie {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0 2px;
+  border: none;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  text-align: center;
+}
+
+.etiquettes-nombre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.etiquettes-nombre span {
+  flex: 1;
+}
+
+.etiquettes-nombre button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--bord);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.etiquettes-nombre button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.etiquettes-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-actions button.actif {
+  border-color: var(--accent, #2563eb);
+  background: #e0ebff;
+  color: #111;
+  font-weight: 600;
+}
+
+.imprimer-options .etiquettes-aide {
+  margin-left: 0;
+}
+
+/* Le panneau défile : rien ne doit y être écrasé en hauteur. Sur la tablette (30/10/2026), le
+   bouton « PDF des étiquettes (3 feuilles) » était aplati et son texte sortait de son cadre. */
+.imprimer-options > * {
+  flex-shrink: 0;
+}
+
+.imprimer-options > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  height: auto;
+  padding: 6px 10px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--texte);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  appearance: none;
+  cursor: pointer;
+}
+
+.imprimer-options > button svg {
+  flex-shrink: 0;
+}
+
+.imprimer-options > button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.imprimer-page,
+.etiquettes-apercu {
+  width: min(100%, 1100px);
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 15%);
+}
+
+/* Grand écran (4K de 27 pouces, 17/11/2026) : la page grandit jusqu'à tenir juste dans la hauteur
+   de l'aperçu (feuille A4 ou A3 couchée, 297 / 210), jamais plus petite qu'avant (1100 px). */
+.imprimer-page {
+  width: min(100%, max(1100px, (100cqh - 70px) * 1.414));
+}
+
+.imprimer-page svg,
+.etiquettes-apercu svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Fenêtre Configuration (au-dessus de tout, fond assombri) */
+.fenetre-fond {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(0 0 0 / 35%);
+}
+
+.fenetre {
+  display: flex;
+  flex-direction: column;
+  width: min(880px, 100%);
+  height: min(640px, 100%);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 25%);
+  overflow: hidden;
+}
+
+.fenetre > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--bord);
+}
+
+.fenetre > header h2 {
+  min-width: 0;
+  margin: 0;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+/* La croix reste visible même avec un long titre (texte d'Android agrandi). */
+.fenetre > header > button {
+  flex-shrink: 0;
+}
+
+.fenetre-corps {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 180px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.config-onglets {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 8px;
+  border-right: 1px solid var(--bord);
+  background: var(--surface-2);
+}
+
+.config-onglets button {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--texte-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.config-onglets button[aria-current='page'] {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 650;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+
+.config-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px 18px 24px;
+  overflow-y: auto;
+}
+
+.config-page .aide {
+  margin: 0;
+  color: var(--texte-3);
+  font-size: 0.8rem;
+}
+
+.config-section h3,
+.config-image h3 {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+}
+
+.config-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.config-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.config-image {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.config-image-cadre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 90px;
+  border: 1px dashed var(--bord-fort);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texte-3);
+  font-size: 0.8rem;
+}
+
+.config-image-cadre img {
+  max-width: 190px;
+  max-height: 80px;
+}
+
+.config-curseur {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 320px;
+  font-size: 0.88rem;
+}
+
+.config-sauvegardes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.config-sauvegardes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--bord);
+  border-radius: 7px;
+  font-size: 0.85rem;
+}
+
+@media (width < 640px) {
+  .fenetre-corps {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .config-onglets {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--bord);
+  }
+}
+
+/* Boutons de la fenêtre Configuration */
+.config-page button:not(.icone),
+.config-page label.bouton {
+  padding: 6px 12px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.config-page button:not(.icone):hover,
+.config-page label.bouton:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Onglet Extra : premiers pas et raccourcis */
+.extra-etapes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.extra-raccourcis {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.extra-raccourcis th,
+.extra-raccourcis td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--bord);
+  text-align: left;
+  vertical-align: top;
+}
+
+.extra-raccourcis th {
+  width: 40%;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Onglet Extra : guides (texte, puis exemples à ouvrir) */
+.guide-intro p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.guide-exemples {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.guide-exemples li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.guide-exemples span {
+  color: var(--texte-2);
+  line-height: 1.4;
+}
+
+/* ----- Vérification de la conformité (fenêtre ouverte par le bouton) ----- */
+
+.fenetre-verification {
+  position: fixed;
+  top: 120px;
+  right: 16px;
+  bottom: 48px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(520px, calc(100vw - 32px));
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--ombre-forte);
+  color: var(--texte);
+}
+
+.fenetre-verification > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 8px 14px;
+  border-bottom: 1px solid var(--bord);
+}
+
+.fenetre-verification h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Version du RGIE suivie, toujours visible (13/12/2026). */
+.verification-version {
+  margin: 0;
+  padding: 6px 14px 0;
+  font-size: 0.78rem;
+}
+
+.verification-compteurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--bord);
+}
+
+.compteur {
+  padding: 2px 10px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.compteur-erreur {
+  border-color: var(--erreur);
+  background: var(--erreur-fond);
+  color: var(--erreur);
+}
+
+.compteur-attention {
+  border-color: var(--attention);
+  background: var(--attention-fond);
+  color: var(--attention);
+}
+
+.compteur-info {
+  color: var(--accent);
+}
+
+.verification-nature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.verification-nature select {
+  flex: 1;
+  min-width: 0;
+}
+
+.verification-nature-aide {
+  margin: 4px 14px 0;
+  font-size: 0.78rem;
+}
+
+.verification-corps {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 8px;
+}
+
+.verification-aucune {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--rgie);
+  border-radius: 8px;
+  background: var(--rgie-fond);
+  color: var(--rgie);
+  font-weight: 600;
+}
+
+.verification-groupe h3 {
+  margin: 10px 6px 4px;
+  font-size: 0.9rem;
+}
+
+.verification-groupe.verification-erreur h3 {
+  color: var(--erreur);
+}
+
+.verification-groupe.verification-attention h3 {
+  color: var(--attention);
+}
+
+.verification-groupe h4 {
+  margin: 6px 8px 2px;
+  color: var(--texte-2);
+  font-size: 0.78rem;
+}
+
+.verification-pied {
+  margin: 0;
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--bord);
+  font-size: 0.75rem;
+}
+
+.remarques {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.remarque > button {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 7px 8px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.remarque-erreur > button {
+  border-color: var(--erreur);
+  background: var(--erreur-fond);
+}
+
+.remarque-attention > button {
+  border-color: var(--attention);
+  background: var(--attention-fond);
+}
+
+.remarque > button:hover {
+  filter: brightness(0.97);
+}
+
+.remarque-icone {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.remarque-erreur .remarque-icone {
+  color: var(--erreur);
+}
+
+.remarque-attention .remarque-icone {
+  color: var(--attention);
+}
+
+.remarque-info .remarque-icone {
+  color: var(--accent);
+}
+
+.remarque-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.remarque-message {
+  font-weight: 600;
+}
+
+.remarque-correction {
+  color: var(--texte);
+}
+
+.remarque-article {
+  color: var(--texte-2);
+  font-size: 0.74rem;
+}
+
+.remarque-citation {
+  color: var(--texte-2);
+  font-size: 0.74rem;
+  font-style: italic;
+}
+
+/* ----- Onglet plan de position ----- */
+
+.canevas-plan {
+  overflow: hidden;
+  background: var(--schema-fond, #fff);
+  cursor: default;
+  touch-action: none;
+}
+
+.canevas-plan.en-dessin {
+  cursor: crosshair;
+}
+
+.canevas-plan svg {
+  display: block;
+}
+
+.edition-texte-plan {
+  position: absolute;
+  z-index: 5;
+  min-width: 120px;
+  padding: 2px 6px;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--texte);
+  font-family: inherit;
+  text-align: center;
+  resize: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Petite règle à côté d'un nom de pièce choisi (mesures pour le métré, 13/12/2026). */
+.mesure-piece {
+  position: absolute;
+  z-index: 5;
+  transform: translateY(-50%);
+}
+.mesure-piece-bouton {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--bord-fort);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--texte-2);
+  opacity: 0.85;
+}
+.mesure-piece-bouton:hover,
+.mesure-piece-bouton[aria-expanded='true'] {
+  opacity: 1;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.mesure-piece-bouton.mesuree {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.mesure-piece-cadre {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  display: grid;
+  gap: 6px;
+  width: 220px;
+  padding: 8px 10px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+}
+.mesure-piece.vers-gauche .mesure-piece-cadre {
+  right: 0;
+  left: auto;
+}
+.mesure-piece.vers-haut .mesure-piece-cadre {
+  top: auto;
+  bottom: 36px;
+}
+.mesure-piece-cadre label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mesure-piece-cadre input {
+  width: 80px;
+}
+.mesure-piece-cadre p {
+  margin: 0;
+  font-size: 0.85em;
+  color: var(--texte-2);
+}
+
+.cases-plan {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 14px;
+  align-self: center;
+  font-size: 0.82rem;
+}
+
+.cases-plan .case {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.palette-outils-plan button,
+.palette-pieces button {
+  font-size: 0.85rem;
+}
+
+.palette-outils-plan .palette-apercu {
+  background: #fff;
+}
+
+/* Plan : un peu plus haut, les interrupteurs y sont debout comme dans le schéma (22/11/2026). */
+.palette-outils-plan .palette-apercu {
+  height: 62px;
+}
+
+.palette-outils-plan .palette-apercu svg {
+  max-height: 60px;
+}
+
+.palette-pieces {
+  padding-top: 4px;
+  border-top: 1px solid var(--bord);
+}
+
+.palette-pieces button {
+  padding: 3px 8px;
+}
+
+.grille-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.grille-plan output {
+  font-size: 0.9rem;
+}
+
+.barre-bas > .mesures-plan {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.barre-bas > .echelle-plan {
+  flex-shrink: 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--bord);
+  white-space: nowrap;
+}
+
+.canevas-plan:focus {
+  outline: none;
+}
+
+.palette-rail-separation {
+  flex: none;
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--bord-fort);
+}
+
+.palette-rail button.palette-rail-circuit {
+  color: var(--texte);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Noms de 3 lettres ou plus (AAA…) : plus petits pour tenir dans le bouton (essai Linux du 7/11/2026). */
+.palette-rail button.palette-rail-circuit.long {
+  font-size: 0.78rem;
+}
+
+.palette-rail button.palette-rail-circuit.tres-long {
+  font-size: 0.56rem;
+  letter-spacing: -0.03em;
+}
+
+/* Circuit dont tous les symboles sont placés : lettre grise (comme dans Trikker). */
+.palette-rail button.palette-rail-circuit.complet {
+  color: var(--texte-3);
+  font-weight: 500;
+}
+
+.palette-note {
+  margin: 10px 6px 6px;
+  color: var(--texte-2);
+  font-size: 0.8rem;
+}
+
+.palette-symbole-plan {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.palette-symbole-plan small {
+  color: var(--texte-3);
+  font-size: 0.75rem;
+}
+
+/* Plan : un double ou triple clic dans le vide ne surligne plus toute la page (sélection du
+   navigateur) ; seules les cases de saisie gardent la sélection de texte. */
+.canevas-plan {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.canevas-plan :is(input, textarea) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+label.echelle-plan {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+label.echelle-plan select {
+  padding: 1px 4px;
+  font: inherit;
+}
+
+/* Onglets des pages du plan (une par étage), sous le plan. */
+.pages-plan {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 0 8px;
+  overflow-x: auto;
+  border-top: 1px solid var(--bord);
+  background: var(--surface);
+}
+
+.pages-plan button {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  background: none;
+  color: var(--texte-2);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.pages-plan button:hover {
+  background: var(--surface-2);
+}
+
+.pages-plan button.active {
+  border-color: var(--bord);
+  background: var(--schema-fond, #fff);
+  color: var(--texte);
+  font-weight: 600;
+}
+
+.pages-plan .pages-plan-ajouter {
+  display: flex;
+  align-items: center;
+}
+
+.alerte-plan {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--orange-fond);
+  font-size: 0.8rem;
+}
+
+/* Liste qui montre toujours tous les choix, sous un champ du document. */
+.champ-doc .choix-doc {
+  min-height: 26px;
+  padding: 2px 6px;
+  color: var(--texte-2);
+  font-size: 0.8rem;
+  /* Choix plus long que la liste (nom de gestionnaire de réseau…) : « … » au lieu d'être coupé net. */
+  text-overflow: ellipsis;
+}
+
+/* ----- Fenêtre « Choisir le circuit » (double-clic sur un symbole du plan) ----- */
+
+.fenetre-circuit-fond {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.fenetre-circuit {
+  position: fixed;
+  width: 320px;
+  padding: 12px 14px 14px;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+
+.fenetre-circuit h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.fenetre-circuit .fermer {
+  padding: 0 8px;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.fenetre-circuit .aide {
+  color: var(--texte-2);
+  font-size: 0.85rem;
+}
+
+/* Valeurs courantes rangées par groupes (nom du circuit : usages, pièces). */
+.suggestions-groupees {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.suggestions-groupees h4 {
+  margin: 2px 0 4px;
+  color: var(--texte-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.suggestions-repliees > summary {
+  cursor: pointer;
+  color: var(--texte-2);
+  font-size: 0.8rem;
+}
+
+/* Questions posées avant la vérification RGIE (nouvelle / existante, époque). */
+.fenetre-questions {
+  width: min(460px, 100%);
+  height: auto;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.fenetre-questions fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 16px 4px;
+  border: 0;
+}
+
+.fenetre-questions legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.question-choix {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.question-choix input {
+  margin-top: 3px;
+}
+
+.question-choix small {
+  display: block;
+  color: var(--texte-2);
+}
+
+.fenetre-reprise .reprise-texte {
+  margin: 0;
+  padding: 12px 16px 0;
+}
+
+.reprise-liste {
+  list-style: none;
+  margin: 0;
+  padding: 12px 16px 0;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+.reprise-liste li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.reprise-liste span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.reprise-liste strong {
+  display: block;
+}
+
+/* Rappel de l'onglet Matériel (14/12/2026). */
+.fenetre-rappel-materiel {
+  max-width: 620px;
+}
+
+.fenetre-rappel-materiel h3 {
+  margin: 0;
+  padding: 16px 16px 0;
+  font-size: 1rem;
+}
+
+.fenetre-rappel-materiel .metre-estimation {
+  margin: 12px 16px 0;
+  padding: 8px 12px;
+}
+
+.fenetre-rappel-materiel p,
+.fenetre-rappel-materiel ul {
+  margin: 0;
+  padding: 12px 16px 0;
+}
+
+.fenetre-rappel-materiel ul {
+  padding-left: 34px;
+}
+
+.fenetre-rappel-materiel li + li {
+  margin-top: 4px;
+}
+
+.fenetre-rappel-materiel .rappel-jamais {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 0;
+  color: var(--texte-2);
+}
+
+.fenetre-questions footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px 14px;
+}
+
+/* Onglets des coffrets, au-dessus du schéma (un par coffret à part). */
+.pages-plan.coffrets {
+  border-top: none;
+  border-bottom: 1px solid var(--bord);
+}
+
+.pages-plan.coffrets button {
+  border-top: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  gap: 4px;
+}
+
+.champ-nom-coffret input {
+  width: 14em;
+}
+
+/* Renvoi vers un autre coffret (« → Coffret 2 », « Alimenté par… ») : un clic l'affiche. */
+.canevas .lien-coffret {
+  cursor: pointer;
+}
+
+.canevas .lien-coffret:hover {
+  fill: var(--orange);
+  text-decoration: underline;
+}
+
+/* Coffret d'une page du plan, dans son onglet (dossier à plusieurs coffrets). */
+.pages-plan .coffret-page {
+  font-weight: 400;
+  color: var(--texte-2);
+}
+
+/* Écran tactile (tablette, téléphone pliant) : boutons plus faciles à toucher au doigt. */
+.canevas {
+  touch-action: none;
+}
+.depliez {
+  display: none;
+}
+@media (pointer: coarse) {
+  .editeur button,
+  .editeur select,
+  .editeur input:not([type='checkbox']):not([type='radio']) {
+    min-height: 40px;
+  }
+  /* Valeur rapide d'un seul chiffre (« 1 » pôle…) et croix du message : assez larges pour le doigt (essai du 9/11/2026). */
+  .suggestions button,
+  .message > button.icone {
+    min-width: 40px;
+  }
+  .editeur input[type='checkbox'],
+  .editeur input[type='radio'] {
+    width: 22px;
+    height: 22px;
+  }
+}
+/* Écran extérieur d'un téléphone pliant (environ 380 points) : trop petit pour dessiner. Pas plus
+   large : la tablette en écran partagé (moitié : 680 points, tiers : 550) doit rester utilisable. */
+@media (pointer: coarse) and (max-width: 480px) {
+  .depliez {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    font-size: 1.3rem;
+    background: var(--surface);
+    color: var(--texte, #000);
+  }
+}
+
+/* Écran étroit (téléphone déplié, petite fenêtre) : onglets plus serrés pour que « Rétablir » tienne. */
+@media (max-width: 900px) {
+  .onglets-principaux {
+    padding: 0 4px;
+  }
+
+  .onglets-principaux button {
+    padding: 9px 5px 8px;
+  }
+
+  .onglets-annuler {
+    padding-left: 4px;
+  }
+
+  .onglets-annuler button {
+    padding: 0 6px;
+  }
+}
+
+/* Import d'une image de fond (comme Trikker) : pages du PDF, puis recadrage et zoom. */
+.fenetre-import {
+  width: min(1100px, 100%);
+  height: min(820px, 100%);
+}
+
+.import-pages {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  align-content: start;
+  gap: 12px;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.import-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: var(--surface);
+  border: 2px solid var(--bord);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.import-page:hover {
+  border-color: var(--accent);
+}
+
+.import-page img,
+.import-attente {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--bord);
+}
+
+.import-numero {
+  grid-column: 1 / -1;
+}
+
+.import-vue {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.import-zone {
+  flex: 1;
+  overflow: hidden;
+  background: var(--fond, #e5e7eb);
+  touch-action: none;
+  user-select: none;
+}
+
+.import-zone svg {
+  display: block;
+}
+
+.import-zoom {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+}
+
+.import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--bord);
+}
+
+.import-actions .bouton {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.import-espace {
+  flex: 1;
+}
+
+.fenetre-import .aide-fenetre {
+  padding: 16px;
+}
+
+.taille-symboles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+/* ----- Exemple d'un guide ouvert par-dessus le dossier (bande sous les onglets) ----- */
+
+.bande-exemple {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--bord-fort);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+/* Guide avec captures d'écran : une seule colonne, images en grand. */
+.onglet-extra.guide.en-images {
+  grid-template-columns: minmax(0, 1100px);
+  justify-content: center;
+}
+
+.etape-image {
+  list-style-position: outside;
+  margin-bottom: 18px;
+}
+
+.etape-image p {
+  margin: 0 0 8px;
+}
+
+/* Taille réelle de la capture (un schéma agrandi reste lisible), jamais plus large que la carte. */
+.etape-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+}
+
+/* Choix trop long pour la liste à côté de son nom (mots longs, texte d'Android agrandi) : la liste
+   passe sous son nom, sur toute la largeur (src/editeur/liste-empilee.ts). */
+.grille .option.option-empilee {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Ajout guidé (11/11/2026) : une question à la fois, de gros boutons pour la tablette. */
+.fenetre-guide {
+  width: min(620px, 100%);
+}
+
+.guide-resume {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 16px 0;
+}
+
+.guide-reponse {
+  padding: 3px 9px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 999px;
+  background: var(--fond);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.guide-choix {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.guide-choix-larges {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.guide-choix .bouton {
+  justify-content: center;
+  min-height: 44px;
+  white-space: normal;
+}
+
+.guide-dernier {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.guide-dossier {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.guide-equipements {
+  margin: 4px 0 0;
+  color: var(--texte);
+}
+
+/* Case « Tous les disjoncteurs » (ou différentiels, câbles) en haut d'un tiroir réglable. */
+.palette-dessin.palette-tous {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border-color: var(--bord);
+}
+
+.palette-dessin.palette-tous .palette-legende {
+  color: var(--texte);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Bloc « Régler son disjoncteur » (ou différentiel, câble) : encadré, un peu plus bas que « Tous les… ». */
+.palette-regle .palette-bloc {
+  margin: 0 2px;
+  border-right: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.palette-regle .palette-bloc-titre {
+  margin-top: 14px;
+  padding: 5px 8px 2px;
+  border-top: 2px solid var(--accent);
+  border-radius: 8px 8px 0 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.palette-regle .palette-bloc-bas {
+  margin-bottom: 6px;
+  padding: 2px 8px 10px;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 0 0 8px 8px;
+}
+
+.palette-regle .palette-ligne.palette-bloc {
+  border-bottom: none;
+}
+
+/* Survol (demande du 11/11 soir) : un cadre bleu entoure tout l'élément sous la souris, pour voir
+   quels symboles vont ensemble (un circuit tout fait en a plusieurs). L'orange reste pour l'élément choisi. */
+.palette-dessin:hover:not(.choisi),
+.palette-variantes .palette-dessin:hover:not(.choisi) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  outline: 1px solid var(--accent);
+}
+
+/* Extra › À propos : conditions d'utilisation et licences des bibliothèques. */
+.extra-conditions details {
+  margin-top: 0.75rem;
+}
+.extra-conditions summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.extra-licences {
+  max-height: 24rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 0.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--bordure, #ccc);
+  border-radius: 4px;
+}
+
+/* Plan de position et, avec « Côte à côte », le schéma unifilaire à sa gauche (15/11/2026 ; à
+   gauche et plus à droite depuis son essai sur la tablette couchée, le soir : le plan reste à
+   côté de sa barre d'outils et de « Tout voir », en haut à droite) ; l'un au-dessus de l'autre
+   sur un écran en hauteur (Fold, tablette tenue droite), le schéma dessous. */
+.plan-et-schema {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.plan-et-schema.cote-a-cote {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.schema-a-cote {
+  order: -1;
+  border-right: 1px solid var(--bord-fort);
+}
+
+.entete-a-cote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 2px 10px;
+  border-bottom: 1px solid var(--bord);
+  color: var(--texte-2);
+}
+
+/* Bande étroite (bibliothèque du plan ouverte sur un tiers de tablette) : les boutons de zoom
+   passent à la ligne au lieu de laisser 13 px à la phrase d'aide (essai-ecrans, 18/11/2026). */
+.entete-a-cote {
+  flex-wrap: wrap;
+}
+
+.aide-a-cote-bloc {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+/* Boutons « Ajouter à : A B C… », assez grands pour le doigt. */
+.ajouter-a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0 6px;
+}
+
+.ajouter-a button {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 18px;
+  background: #c2410c; /* orange foncé : texte blanc bien lisible */
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Phrase d'aide toujours entière (essai Linux du 18/11/2026 : la limite à deux lignes la coupait dès que la
+   bibliothèque du plan était ouverte, de 700 à 1600 px). */
+.aide-a-cote {
+  margin: 0;
+  padding: 2px 0;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.zoom-a-cote {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+}
+
+.zoom-a-cote .zoom input[type='range'] {
+  width: 90px;
+}
+
+.entete-a-cote button.icone {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+
+.entete-a-cote.a-attribuer {
+  background: var(--accent-fond);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (orientation: portrait) {
+  .plan-et-schema.cote-a-cote {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .schema-a-cote {
+    order: 0;
+    border-top: 1px solid var(--bord-fort);
+    border-right: 0;
+  }
+}
+
+/* Place du point dans son circuit (D2 → D1 ou D3). */
+.place-circuit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0;
+  font-size: 0.85rem;
+}
+
+/* Nom d'un bouton sur tablette : stylet au-dessus de l'écran, ou appui long (BulleNom.tsx). */
+.bulle-nom {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 220px;
+  padding: 6px 10px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: var(--ombre-forte);
+  color: var(--texte);
+  font-size: 0.85rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.bulle-nom-haut {
+  transform: translate(-50%, -100%);
+}
+
+.bulle-nom span {
+  color: var(--texte-2);
+  font-size: 0.8rem;
+}
+
+/* « Raccordé par : Rien / Une prise / Une boîte de connexion » au-dessus des appareils de « À raccorder »
+   (demande du 21/11/2026). Assez grands pour le doigt. */
+.raccord-appareil {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0;
+  font-size: 0.8rem;
+}
+
+.raccord-appareil button {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--bordure, #c8ccd2);
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.raccord-appareil button.choisi {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Prise à composer, en haut du tiroir « Prises » du plan (22/12/2026). */
+.composer-prise {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--bordure, #c8ccd2);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.composer-prise h4 {
+  margin: 0;
+}
+
+.composer-prise .option-case {
+  min-height: 32px;
+}
+
+.composer-prise-nombre {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.composer-prise-nombre span {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.composer-prise-nombre button {
+  flex: none;
+}
+
+.composer-prise-nombre output {
+  min-width: 1.5em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.composer-prise button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--bordure, #c8ccd2);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.composer-prise button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.composer-prise-poser.choisi {
+  border-color: #2563eb;
+  outline: 1px solid #2563eb;
+}
+
+/* « Créer une domotique » du plan : réponses à gauche, vrai petit schéma unifilaire à droite
+   (essai du 22/11/2026). */
+.fenetre.fenetre-domotique {
+  width: min(1100px, 96vw);
+  max-width: none;
+}
+
+.domotique-questions {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 2fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.domotique-reponses {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fenetre-domotique .choix-domotique {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 10px 12px;
+  white-space: normal;
+}
+
+.apercu-domotique {
+  margin: 0;
+  min-width: 0;
+}
+
+.apercu-domotique figcaption {
+  font-size: 0.9em;
+  color: var(--texte-2);
+  margin-bottom: 4px;
+}
+
+.apercu-domotique-dessin {
+  background: #fff;
+  border: 1px solid var(--bord, #ccd);
+  border-radius: 6px;
+  padding: 6px;
+  overflow: auto;
+  max-height: 55vh;
+}
+
+.apercu-domotique-dessin svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .domotique-questions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lignes-domotique {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+.choix-differentiel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.proprietes-actions button.actif,
+.ajouter-a button.actif {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* « Ce bouton commande : » (domotique, essai du 22/11/2026) */
+.liste-commande {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.case-commande {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.reglage-main {
+  grid-column: 1 / -1;
+}
+.reglage-main > summary {
+  cursor: pointer;
+  color: var(--texte-2);
+  font-size: 0.9em;
+}
+
+/* Domotique sur le plan : « Ce bouton commande quoi ? » et schéma flottant (essai du 22/11/2026) */
+.bande-liaison {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(720px, calc(100% - 16px));
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+}
+
+.schema-flottant-domotique {
+  position: absolute;
+  right: 8px;
+  bottom: 44px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(340px, calc(100% - 16px));
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--bord-fort);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+  /* Jamais plus haut que le plan : il passait sur la barre de boutons d'une fenêtre très basse. */
+  max-height: calc(100% - 52px);
+  overflow-y: auto;
+}
+
+.schema-flottant-domotique.replie {
+  width: auto;
+}
+
+.schema-flottant-domotique header {
+  cursor: move;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.schema-flottant-domotique .apercu-domotique-dessin {
+  max-height: 28vh;
+}
+
+.onglet-plan .zone-schema {
+  position: relative;
+}
+
+/* Exemple des questions : taille fixe, sinon la fenêtre change de taille au survol d'une réponse,
+   se déplace sous la souris et tremble (vu par l'utilisateur le 22/11/2026). */
+.domotique-questions .apercu-domotique-dessin {
+  height: min(55vh, 520px);
+  max-height: none;
+  overflow: hidden;
+}
+
+.domotique-questions .apercu-domotique-dessin svg {
+  height: 100%;
+}
+
+/* Lettres des circuits de la domotique, à changer (23/11/2026). */
+.lettres-domotique {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 6px;
+}
+
+.lettres-domotique .champ-lettre {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lettres-domotique .champ-lettre input {
+  width: 3em;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.lettres-domotique .avertissement {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* « Inclure ma domotique » dans l'onglet Schéma (2/12/2026) : le dessin se glisse sur un différentiel. */
+.onglet-schema .zone-schema {
+  position: relative;
+}
+
+.inclure-domotique {
+  top: 8px;
+  bottom: auto;
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+}
+
+.inclure-domotique-dessin {
+  cursor: grab;
+  touch-action: none;
+  border: 1px dashed var(--bord-fort);
+  border-radius: 6px;
+}
+
+.inclure-domotique .apercu-domotique-dessin {
+  max-height: 24vh;
+}
+
+.inclure-domotique-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.domotique-portee {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  padding: 4px 8px;
+  background: var(--surface);
+  border: 2px solid var(--accent, #2563eb);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Au-dessus d'un différentiel : en vert, la domotique ira là si on lâche. */
+.domotique-portee.sur-differentiel {
+  border-color: #16a34a;
+  color: #15803d;
+}
+
+/* Tiroirs de « À raccorder » (2/12/2026) : un titre par groupe, ouvert ou fermé d'un clic. */
+.tiroir-raccorder + .tiroir-raccorder {
+  border-top: 1px solid var(--bord);
+}
+
+.tiroir-raccorder-titre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  color: var(--texte);
+  font-weight: 600;
+  text-align: left;
+}
+
+.tiroir-raccorder-titre:hover {
+  background: var(--surface-2);
+}
+
+.tiroir-raccorder-titre span {
+  flex: 1;
+}
+
+.tiroir-raccorder-titre small {
+  color: var(--texte-3);
+  font-weight: 400;
+}
+
+.tiroir-raccorder-fleche {
+  flex: none;
+  transition: transform 0.15s;
+}
+
+.tiroir-raccorder.ouvert .tiroir-raccorder-fleche {
+  transform: rotate(90deg);
+}
+
+/* Onglet Matériel (métré) : réglages à gauche, liste à droite ; l'un sous l'autre sur un écran étroit */
+.onglet-materiel {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.metre {
+  min-height: 0;
+  padding: 14px 20px 32px;
+  overflow-y: auto;
+}
+
+.metre > .aide {
+  margin: 0 0 10px;
+  color: var(--texte-3);
+  font-size: 0.82rem;
+}
+
+/* Colonnes de même largeur dans chaque tiroir de la liste (13/12/2026), seulement quand la place
+   suffit ; plus étroit (Fold, tablette debout ou partagée), chaque tableau se range comme avant. */
+@container metre-liste (min-width: 700px) {
+  .metre-table {
+    table-layout: fixed;
+  }
+
+  .metre-table .metre-col-quantite {
+    width: 110px;
+  }
+
+  .metre-table .metre-col-unite {
+    width: max(8.5rem, 11ch);
+  }
+
+  .metre-table .metre-col-etat {
+    width: 90px;
+  }
+
+  .metre-table .metre-col-actions {
+    width: 180px;
+  }
+
+  .metre-table .metre-designation {
+    min-width: 0;
+  }
+
+  .metre-table .metre-actions {
+    white-space: nowrap;
+  }
+}
+
+.metre-table .metre-quantite input {
+  width: 90px;
+  min-width: 70px;
+  text-align: right;
+}
+
+.metre-table .metre-unite,
+.metre-table .metre-etat {
+  white-space: nowrap;
+}
+
+/* Unités au choix (pièce, m, boîte) : la plus longue lisible en entier, aussi en allemand. */
+.metre-table .metre-unite select {
+  min-width: 6.5rem;
+}
+
+/* Écran étroit : « Estimer » et « Retirer » l'un sous l'autre plutôt qu'une liste qui glisse de côté. */
+.metre-table .metre-actions {
+  text-align: right;
+}
+
+.metre-table .metre-actions .lien + .lien {
+  margin-left: 10px;
+}
+
+@container metre-liste (max-width: 699px) {
+  /* Largeur du mot le plus long : suit le texte agrandi d’Android (« rem » ne le suit pas, « ch » oui). */
+  .metre-table .metre-unite select {
+    width: auto;
+  }
+
+  .metre-table .metre-actions .lien {
+    display: block;
+    margin-left: auto;
+  }
+
+  .metre-table .metre-actions .lien + .lien {
+    margin-top: 6px;
+  }
+}
+
+.metre-table tr.metre-vide .metre-quantite input {
+  border-color: var(--accent);
+}
+
+/* Désignation modifiable, discrète tant qu'on ne la touche pas (11/12/2026). */
+.metre-table .metre-designation {
+  border-color: transparent;
+  background: transparent;
+}
+
+.metre-table .metre-designation:hover,
+.metre-table .metre-designation:focus {
+  border-color: var(--bord-fort);
+  background: var(--surface);
+}
+
+.metre-alerte {
+  color: #b45309;
+}
+
+.metre-note {
+  display: block;
+  color: var(--texte-3);
+  font-size: 0.76rem;
+}
+
+.metre-marque {
+  color: var(--texte-3);
+  font-size: 0.76rem;
+}
+
+.metre-marque.metre-main {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Réglages du métré : nom à gauche, case et unité à droite, rangés par thème */
+
+.metre-reglage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 22px;
+  gap: 8px;
+  align-items: center;
+  color: var(--texte-2);
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.metre-reglage input {
+  width: 100%;
+  min-height: 30px;
+  padding: 3px 6px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 0.86rem;
+  text-align: right;
+}
+
+.metre-unite-reglage {
+  color: var(--texte-3);
+  font-size: 0.8rem;
+}
+
+.metre-marque.metre-dessine {
+  color: var(--texte-3);
+  opacity: 0.8;
+}
+
+/* Petit matériel à cocher (11/12/2026). */
+.metre-catalogue {
+  margin-top: 16px;
+  border-top: 1px solid var(--bord);
+}
+
+.metre-recherche {
+  width: 100%;
+  max-width: 420px;
+  min-height: 32px;
+  margin: 6px 0 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+}
+
+.metre-famille {
+  border-bottom: 1px solid var(--bord);
+}
+
+.metre-compte {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-fond);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.metre-articles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 2px 16px;
+  padding: 2px 2px 10px;
+}
+
+.metre-article {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 4px 0;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.metre-article input {
+  flex: none;
+  margin-top: 2px;
+}
+
+@media (pointer: coarse) {
+  .metre-catalogue-haut {
+    min-height: 100vh;
+  }
+
+  .metre-article {
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .metre-article input {
+    margin-top: 0;
+  }
+}
+
+.metre-recherche {
+  scroll-margin-top: 8px;
+}
+
+/* Tiroir « Comment le programme compte » (17/12/2026). */
+.metre-comment-partie h3 {
+  margin: 10px 0 2px;
+  font-size: 0.92rem;
+}
+
+.metre-comment-partie p {
+  margin: 0;
+  max-width: 75ch;
+  line-height: 1.45;
+  font-size: 0.88rem;
+}
+
+.metre-retirees {
+  margin-top: 0;
+  color: var(--texte-2);
+  font-size: 0.84rem;
+}
+
+.metre-retirees p {
+  display: flex;
+  gap: 12px;
+  margin: 2px 0;
+}
+
+@media (max-width: 760px) {
+  .onglet-materiel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content max-content;
+    align-content: start;
+    overflow-y: auto;
+  }
+
+  .onglet-materiel .imprimer-options {
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--bord);
+  }
+
+  .metre {
+    overflow-y: visible;
+  }
+}
+
+.metre-pieces {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metre-piece {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px auto 56px auto;
+  gap: 4px;
+  align-items: center;
+}
+
+.metre-piece input {
+  min-width: 0;
+  min-height: 28px;
+  padding: 3px 6px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 0.86rem;
+}
+
+.metre-pieces > .lien {
+  align-self: flex-start;
+}
+
+.imprimer-options .metre-etat-dimensions {
+  color: var(--texte-2);
+}
+
+.onglet-materiel .imprimer-options .aide {
+  margin-left: 0;
+}
+
+/* Tiroirs de l’onglet Matériel (sa demande du 13/12/2026) : un titre qui s’ouvre ou se ferme d’un clic,
+   flèche qui tourne, comme « À raccorder » du plan. */
+.tiroir-metre {
+  border-bottom: 1px solid var(--bord);
+}
+
+.tiroir-metre > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 6px;
+  color: var(--texte);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tiroir-metre > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tiroir-metre > summary:hover {
+  background: var(--surface-2);
+}
+
+.tiroir-metre-titre {
+  flex: 1;
+  min-width: 0;
+}
+
+.tiroir-metre-info {
+  color: var(--texte-3);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.tiroir-metre-alerte {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #b45309;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tiroir-metre-fleche {
+  flex: none;
+  transition: transform 0.15s;
+}
+
+.tiroir-metre[open] > summary .tiroir-metre-fleche {
+  transform: rotate(90deg);
+}
+
+.tiroir-metre-contenu {
+  padding: 4px 6px 12px 28px;
+}
+
+.tiroir-metre .tiroir-metre .tiroir-metre-contenu {
+  padding-left: 22px;
+}
+
+.metre-groupe > .tiroir-metre-contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metre-categorie > .tiroir-metre-contenu {
+  container: metre-liste / inline-size;
+  padding-right: 0;
+  padding-left: 0;
+  overflow-x: auto;
+}
+
+.metre > .tiroir-metre:first-of-type {
+  border-top: 1px solid var(--bord);
+}
+
+/* Volet des réglages qu’on referme (13/12/2026) : il reste une bande avec le bouton pour le rouvrir. */
+.onglet-materiel.volet-ferme {
+  grid-template-columns: 44px minmax(0, 1fr);
+}
+
+.metre-volet-haut {
+  display: flex;
+  justify-content: flex-end;
+  margin: -6px -6px 0 0;
+}
+
+.metre-volet-ouvrir {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border: none;
+  border-right: 1px solid var(--bord);
+  background: var(--surface);
+  color: var(--texte-2);
+  cursor: pointer;
+}
+
+.metre-volet-ouvrir:hover {
+  background: var(--surface-2);
+  color: var(--texte);
+}
+
+.metre-volet-ouvrir span {
+  writing-mode: vertical-rl;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 760px) {
+  .onglet-materiel.volet-ferme {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metre-volet-ouvrir {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 8px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--bord);
+  }
+
+  .metre-volet-ouvrir span {
+    writing-mode: horizontal-tb;
+  }
+}
+
+/* ----- Onglet RGIE (13/12/2026) : Livre 1 à lire, sommaire et recherche à gauche ----- */
+
+.onglet-rgie {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 340px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.onglet-rgie.volet-ferme {
+  grid-template-columns: 44px minmax(0, 1fr);
+}
+
+.onglet-rgie .rgie-volet {
+  gap: 6px;
+  padding: 0 10px 24px;
+}
+
+.rgie-recherche {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0 6px;
+  background: var(--surface);
+  color: var(--texte-2);
+}
+
+.rgie-recherche input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Question au RGIE (petite IA, point 18 du 15/12/2026) : sous la recherche par mots. */
+.rgie-question {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--bord);
+  color: var(--texte-2);
+}
+.rgie-question input {
+  flex: 1;
+  min-width: 0;
+}
+.rgie-question .bouton {
+  flex: none;
+}
+.grande-ia {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--bord);
+}
+.grande-ia summary {
+  cursor: pointer;
+  color: var(--texte-2);
+  font-size: 0.9em;
+}
+.grande-ia progress {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+.grande-ia .lien {
+  margin-left: 10px;
+}
+.rgie-ia-attente {
+  padding: 8px 0;
+}
+.rgie-reponses .aide .lien {
+  white-space: nowrap;
+}
+
+.rgie-sommaire summary,
+.rgie-titre {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.84rem;
+  text-align: left;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rgie-sommaire summary::-webkit-details-marker {
+  display: none;
+}
+
+.rgie-sommaire summary:hover,
+.rgie-titre:hover {
+  background: var(--surface-2);
+}
+
+.rgie-sommaire summary.actif,
+.rgie-titre.actif {
+  background: var(--accent-fond);
+}
+
+.rgie-titre {
+  padding-left: 24px;
+}
+
+.rgie-sommaire .tiroir-metre-fleche {
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: transform 0.15s;
+}
+
+.rgie-branche[open] > summary .tiroir-metre-fleche {
+  transform: rotate(90deg);
+}
+
+.rgie-branche.niveau-0 > summary {
+  font-weight: 600;
+}
+
+.rgie-enfants {
+  padding-left: 12px;
+}
+
+.rgie-numero {
+  margin-right: 2px;
+  color: var(--texte-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.rgie-trouves {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rgie-trouves .aide {
+  margin: 0 0 2px;
+}
+
+.rgie-trouve {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+  background: none;
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rgie-trouve:hover {
+  background: var(--surface-2);
+}
+
+.rgie-trouve strong {
+  font-size: 0.78rem;
+}
+
+/* Réponse à une question : la phrase d'abord, bien lisible, puis le texte officiel. */
+.rgie-reponse {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+}
+
+.rgie-reponses h3,
+.rgie-reponses h4,
+.rgie-reponse p {
+  margin: 0;
+}
+
+.rgie-reponses h3 {
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.rgie-reponses h4 {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--texte-2);
+}
+
+.rgie-reponse p {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  user-select: text;
+}
+
+.rgie-reponse p + p {
+  margin-top: 6px;
+}
+
+.rgie-reponse .rgie-reponse-phrase {
+  font-size: 0.95rem;
+}
+
+.rgie-reponses .rgie-question-posee {
+  margin: 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.rgie-reponse .rgie-sujet-compris {
+  font-weight: 600;
+}
+
+.rgie-phrase {
+  font-weight: 600;
+}
+
+.rgie-autres summary {
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.rgie-lecture {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.rgie-version {
+  margin: 0;
+  padding: 8px 16px 4px;
+  font-size: 0.78rem;
+}
+
+.rgie-langue select {
+  margin-right: 4px;
+  font-size: 0.78rem;
+}
+
+.rgie-ancienne {
+  margin: 4px 16px;
+  padding: 6px 10px;
+  border: 1px solid var(--attention);
+  border-radius: 6px;
+  background: var(--attention-fond);
+  font-size: 0.8rem;
+}
+
+.rgie-chargement {
+  padding: 16px;
+}
+
+.rgie-ou {
+  margin: 0;
+  padding: 2px 16px 6px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--bord);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rgie-pages {
+  position: relative; /* repère des pages (offsetTop) */
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px 40px;
+  overflow: auto;
+  background: var(--surface-2);
+}
+
+.rgie-page {
+  position: relative;
+  margin: 0 auto 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+}
+
+.rgie-page canvas {
+  display: block;
+}
+
+.rgie-marque,
+.rgie-marque-titre {
+  position: absolute;
+  pointer-events: none;
+}
+
+.rgie-marque {
+  background: rgb(255 213 0 / 45%);
+  mix-blend-mode: multiply;
+}
+
+.rgie-marque-titre {
+  border-left: 4px solid var(--accent);
+  background: rgb(37 99 235 / 10%);
+}
+
+.remarque-lire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: -2px 0 6px 32px;
+}
+
+.lien-article-rgie {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.78rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .onglet-rgie,
+  .onglet-rgie.volet-ferme {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content minmax(0, 1fr);
+  }
+
+  .onglet-rgie .rgie-volet {
+    max-height: 40vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--bord);
+  }
+
+  .rgie-pages {
+    padding: 8px 6px 32px;
+  }
+}
+
+/* Avertissement unique en tête de la liste du matériel (15/12/2026 : plus de « estimé » ligne par ligne). */
+.metre-estimation {
+  margin: 0 0 0.6rem;
+  padding: 0.45rem 0.7rem;
+  border-left: 3px solid var(--attention);
+  background: var(--attention-fond);
+  color: var(--attention);
+  font-weight: 600;
+}
+
+/* Pose des câbles dans la pièce (point 7 du 15/12/2026). */
+.mesure-piece-pose {
+  display: grid;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--bord);
+}
+.mesure-piece-pose p {
+  margin: 0;
+  color: var(--texte-3);
+  font-size: 0.8rem;
+}
+
+/* ----- Onglet Personnalisation (point 17 du 15/12/2026) ----- */
+.onglet-personnalisation {
+  height: 100%;
+  overflow-y: auto;
+  padding: 16px max(16px, calc((100% - 860px) / 2)) 40px;
+}
+.onglet-personnalisation h1 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+}
+.onglet-personnalisation .tiroir-metre {
+  margin-top: 8px;
+}
+.metre-reglage.perso-choix {
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 350px);
+  margin: 4px 0;
+}
+.perso-fournitures input[type='text'],
+.perso-fournitures td:first-child select {
+  width: 100%;
+}
+.perso-fournitures td:first-child select {
+  min-width: 185px;
+  margin-top: 4px;
+}
+.metre-question {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+}
+.metre-question p {
+  margin: 0;
+}
+.perso-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.perso-pose {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0;
+  border: none;
+  padding: 0;
+}
+.metre-vers-perso {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.perso-fournitures {
+  table-layout: fixed;
+  width: 100%;
+}
+.perso-fournitures th:nth-child(1) {
+  width: 44%;
+}
+.perso-fournitures th:nth-child(2) {
+  width: 22%;
+}
+.perso-fournitures th:nth-child(3) {
+  width: 72px;
+}
+.perso-fournitures th:nth-child(4) {
+  width: 96px;
+}
+.perso-fournitures th:nth-child(5) {
+  width: 64px;
+}
+.perso-boutons .bouton {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Sous l'article coché : taille, quantité, unité, autres tailles (point 11 du 15/12/2026). */
+.metre-article-bloc:has(.metre-sous-article) {
+  grid-column: 1 / -1;
+}
+.metre-sous-article {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 8px 24px;
+  justify-items: start;
+}
+.metre-sous-ligne {
+  display: grid;
+  grid-template-columns: minmax(120px, 260px) 72px 110px auto;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+}
+/* Précisions : liste à choisir et case libre, sur toute la largeur sous la taille. */
+.metre-sous-precision {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.metre-sous-ligne .metre-sous-precision select,
+.metre-sous-ligne .metre-sous-precision input[type='text'] {
+  flex: 1 1 220px;
+  width: auto;
+}
+/* Articles écrits à la main dans une famille. */
+.metre-ecrits {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  justify-items: start;
+}
+.metre-ecrire {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  max-width: 460px;
+}
+.article-retenu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  max-width: 560px;
+  min-height: 32px;
+}
+.article-retenu span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.metre-ecrire input {
+  flex: 1;
+  min-width: 0;
+}
+/* Liste de tailles, et case à écrire en dessous pour « Autre ». */
+.metre-sous-taille {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.metre-sous-ligne input[type='text'],
+.metre-sous-ligne select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ----- Aperçu modifiable du PDF du matériel (point 6 du 15/12/2026) ----- */
+.apercu-materiel-fond {
+  padding: 8px;
+}
+.fenetre.apercu-materiel {
+  min-width: 0;
+  width: min(1200px, 100%);
+  max-width: none;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.apercu-materiel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.apercu-materiel-aide {
+  margin: 0;
+  padding: 6px 16px;
+}
+.apercu-materiel-pages {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  background: var(--fond-2, #e5e7eb);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-content: start;
+}
+.apercu-materiel-page {
+  position: relative;
+  width: 100%;
+  /* Lignes d'au moins 18 points (6 mm par ligne) ; au doigt, 25 : on fait défiler la page sur le côté. */
+  min-width: calc(var(--page-mm, 297) * 3px);
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.apercu-materiel-dessin,
+.apercu-materiel-dessin svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.apercu-case {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  cursor: text;
+}
+.apercu-case:hover,
+.apercu-case:focus-visible {
+  border-color: var(--accent, #2563eb);
+  background: rgba(37, 99, 235, 0.06);
+}
+.apercu-case-edition {
+  z-index: 2;
+  border: none;
+}
+.apercu-champ {
+  width: 100%;
+  height: 100%;
+  min-height: 28px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border: 2px solid var(--accent, #2563eb);
+  border-radius: 3px;
+  background: #fff;
+  color: #000;
+}
+.bouton.apercu-retirer {
+  position: absolute;
+  flex-direction: row;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.apercu-materiel > footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+}
+.apercu-materiel > footer .bouton {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (pointer: coarse) {
+  .apercu-materiel-page {
+    min-width: calc(var(--page-mm, 297) * 4.2px);
+  }
+  /* Une case garde la hauteur de sa ligne (pas les 40 points d'un bouton : elles se recouvriraient). */
+  .editeur .apercu-case {
+    min-height: 0;
+    min-width: 0;
+  }
+}
+
+/* « Relier » (22/12/2026) : la bande est au-dessus du plan, jamais dessus (elle cachait les interrupteurs du
+   mur du haut sur un petit écran). */
+.bande-relation {
+  position: static;
+  order: -1;
+  max-width: none;
+  min-height: 56px;
+  padding: 6px 12px;
+  border-width: 0 0 2px;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.bande-relation > span {
+  flex: 1;
+}
+
+.bande-relation > svg,
+.bande-relation > button {
+  flex-shrink: 0;
+}
+
+/* Numéro de la commande en cours, dans sa couleur. */
+.pastille-commande {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: #fff;
+}
+
+/* ----- Onglet Multifilaire (src/editeur/multi) ----- */
+
+.biblio-multi {
+  display: flex;
+  flex-direction: column;
+  width: 232px;
+  min-height: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--bord);
+}
+
+.biblio-multi > .palette-recherche {
+  flex: none;
+  margin: 10px 8px 6px;
+}
+
+.biblio-multi-groupe {
+  flex: none;
+  min-width: 0;
+  height: 32px;
+  margin: 0 8px 6px;
+  padding: 0 6px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 7px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.biblio-multi-liste {
+  flex: 1;
+  min-height: 0;
+  padding: 0 8px 12px;
+  overflow-y: auto;
+}
+
+.biblio-multi h3 {
+  margin: 12px 0 6px;
+  color: var(--texte-2);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.biblio-multi-grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.biblio-multi-grille button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 6px 4px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.biblio-multi-grille button:hover {
+  border-color: var(--bord-fort);
+  background: var(--surface-2);
+}
+
+.biblio-multi-grille button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+}
+
+/* Les symboles sont noirs : toujours sur du blanc, aussi en thème sombre. */
+.biblio-multi-grille svg {
+  width: 100%;
+  height: 52px;
+  border-radius: 5px;
+  background: #fff;
+  font-family: 'Inter Variable', Inter, Arial, sans-serif;
+}
+
+.biblio-multi-grille span {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.canevas-multi {
+  background: var(--surface-2);
+  cursor: default;
+}
+
+.canevas-multi.outil-poser,
+.canevas-multi.outil-coller {
+  cursor: copy;
+}
+
+.canevas-multi.outil-fil,
+.canevas-multi.outil-raccorder,
+.canevas-multi.outil-note {
+  cursor: crosshair;
+}
+
+.canevas-multi text {
+  font-family: 'Inter Variable', Inter, Arial, sans-serif;
+}
+
+.multi-libre {
+  fill: none;
+  stroke: var(--orange);
+}
+
+.multi-choix {
+  fill: color-mix(in srgb, var(--accent) 8%, transparent);
+  stroke: var(--accent);
+}
+
+.multi-choix-fil {
+  fill: none;
+  stroke-opacity: 0.35;
+  stroke-linejoin: round;
+}
+
+.multi-poignee {
+  fill: #fff;
+  stroke: var(--accent);
+  cursor: move;
+}
+
+.multi-fantome {
+  opacity: 0.65;
+}
+
+.multi-propose {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linejoin: round;
+}
+
+.multi-refuse {
+  opacity: 0.35;
+}
+
+.multi-court {
+  margin-right: 12px;
+  color: var(--erreur);
+  font-weight: 600;
+}
+
+.multi-fils {
+  pointer-events: none;
+}
+
+.multi-tenu .multi-propose {
+  stroke: var(--ok, #15803d);
+}
+
+.multi-cible rect {
+  fill: rgb(37 99 235 / 10%);
+  stroke: #2563eb;
+}
+.multi-cible text {
+  fill: #1d4ed8;
+  font-weight: 600;
+}
+.multi-refuse .multi-propose {
+  stroke: var(--erreur);
+}
+
+.multi-accroche {
+  fill: none;
+  stroke: var(--accent);
+}
+
+.multi-cadre {
+  fill: color-mix(in srgb, var(--accent) 6%, transparent);
+  stroke: var(--accent);
+}
+
+.panneau-multi {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panneau-multi > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.multi-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.multi-champ input,
+.multi-champ select,
+.multi-champ textarea {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  resize: vertical;
+}
+
+.multi-contacts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.multi-contacts button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 4px;
+  border: none;
+  border-bottom: 1px solid var(--bord);
+  background: none;
+  color: var(--texte);
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.multi-contacts button:hover {
+  background: var(--surface-2);
+}
+
+.multi-contacts small {
+  flex: none;
+  color: var(--texte-2);
+}
+
+.multi-alerte {
+  padding: 8px 10px;
+  border: 1px solid var(--orange);
+  border-radius: 8px;
+  background: none;
+  color: var(--texte);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+button.multi-alerte {
+  cursor: pointer;
+}
+
+.multi-depart {
+  max-width: 620px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+
+@container (max-width: 739px) {
+  .biblio-multi {
+    width: 128px;
+  }
+
+  .biblio-multi-grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container (max-width: 1320px) {
+  .barre-multi .gros-bouton {
+    min-width: 50px;
+    padding: 4px;
+  }
+
+  .barre-multi .groupe-boutons {
+    padding: 0 4px;
+  }
+
+  .barre-multi .zoom input[type='range'] {
+    display: none;
+  }
+}
+
+.biblio-multi-montages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.biblio-multi-montages button {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.biblio-multi-montages button:hover {
+  border-color: var(--bord-fort);
+  background: var(--surface-2);
+}

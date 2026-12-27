@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Icône de UniPos Plan, d'après le dessin et les remarques de l'utilisateur du 11/11/2026 :
+       icône ronde, bleu foncé sans quadrillage. Un rond blanc qui prend la maison et la prise :
+       le faîte et le coin bas de la maison touchent le rond ; les petits traits de la prise s'arrêtent juste avant.
+       La moitié gauche d'une maison (toit, fenêtre, porte), coupée net par une ligne verticale ;
+       de cette ligne part tout droit, sans point, le fil du schéma unifilaire jusqu'au socle de
+       prise avec terre et protection « enfant », presque aussi grand que la maison, centré sur sa
+       hauteur, dessiné comme dans le logiciel (tableau 2.23 du RGIE).
+       Dessin propre (© 2026 Randy Billa, AGPL-3.0-or-later). -->
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#172f73"/>
+    </linearGradient>
+  </defs>
+  <circle cx="512" cy="512" r="480" fill="url(#fond)"/>
+  <!-- Rond blanc et dessin agrandis ensemble jusqu'au bord du rond bleu. -->
+  <g transform="translate(512 512) scale(1.15) translate(-512 -512)">
+  <circle cx="512" cy="512" r="400" fill="none" stroke="#ffffff" stroke-width="36"/>
+  <g transform="translate(512 512) scale(0.97) translate(-482 -512)">
+    <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Demi-maison : bout du toit, faîte, ligne de coupe, sol, mur de gauche. -->
+      <path d="M160 450L480 130V830H225V385" stroke-width="44"/>
+      <!-- Fenêtre à quatre carreaux. -->
+      <path d="M290 470H370V550H290Z M330 470V550 M290 510H370" stroke-width="22"/>
+      <!-- Porte contre la ligne de coupe. -->
+      <path d="M410 830V735A35 35 0 0 1 480 735" stroke-width="22"/>
+      <!-- Fil du schéma unifilaire. -->
+      <path d="M480 480H580" stroke-width="44"/>
+      <!-- Socle de prise : contact de terre, coupelle, protection « enfant ». -->
+      <path d="M580 310V650" stroke-width="44"/>
+      <path d="M750 310A170 170 0 0 0 750 650" stroke-width="44"/>
+      <path d="M750 310V270M750 650V690" stroke-width="44"/>
+    </g>
+    <circle cx="426" cy="785" r="9" fill="#ffffff"/>
+  </g>
+  </g>
+</svg>

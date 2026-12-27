@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+*.pdf binary
+*.woff2 binary
+src-tauri/licence-installateur.txt -text
+src-tauri/tests-donnees/* -text

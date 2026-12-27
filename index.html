@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/icone.svg" />
+    <title>UniPos Plan</title>
+  </head>
+  <body>
+    <div id="racine"></div>
+    <!--
+      Android : une WebView trop ancienne (avant la version 98) ne peut pas lancer le programme et
+      laissait un écran vide (émulateur Android 11, WebView 83, 14/11/2026). Ce petit script, écrit à
+      l'ancienne pour tourner partout, affiche à la place ce qu'il faut mettre à jour. Textes en
+      FR, NL, DE ici même : t() fait partie du programme qui ne peut justement pas démarrer.
+    -->
+    <script>
+      (function () {
+        var ua = navigator.userAgent;
+        var m = /Chrome\/(\d+)/.exec(ua);
+        if (!/Android/.test(ua) || !m || (+m[1] >= 98 && typeof structuredClone === 'function')) return;
+        var l = (navigator.language || 'fr').slice(0, 2);
+        var textes = {
+          fr:
+            'UniPos Plan ne peut pas démarrer : l’élément « Android System WebView » de cet appareil est trop ancien (version ' +
+            m[1] +
+            '). Mettez à jour « Android System WebView » et « Google Chrome » dans le Play Store, puis rouvrez UniPos Plan.',
+          nl:
+            'UniPos Plan kan niet starten: het onderdeel “Android System WebView” van dit toestel is te oud (versie ' +
+            m[1] +
+            '). Werk “Android System WebView” en “Google Chrome” bij in de Play Store en open UniPos Plan daarna opnieuw.',
+          de:
+            'UniPos Plan kann nicht starten: Die Komponente „Android System WebView“ dieses Geräts ist zu alt (Version ' +
+            m[1] +
+            '). Aktualisieren Sie „Android System WebView“ und „Google Chrome“ im Play Store und öffnen Sie UniPos Plan danach erneut.',
+        };
+        document.getElementById('racine').innerHTML =
+          '<p id="webview-trop-ancienne" style="font: 20px/1.5 sans-serif; padding: 32px; max-width: 760px; margin: auto">' +
+          (textes[l] || textes.fr) +
+          '</p>';
+        window.uniposWebviewTropAncienne = true;
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
