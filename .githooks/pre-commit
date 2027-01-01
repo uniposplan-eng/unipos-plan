@@ -1,0 +1,11 @@
+#!/bin/sh
+# Contrôle automatique avant chaque enregistrement (commit) : tests, types, fabrication.
+# Si quelque chose ne va pas, l'enregistrement est refusé.
+echo "Vérification avant l'enregistrement…"
+npm run --silent verifier > .githooks/dernier-controle.txt 2>&1
+if [ $? -ne 0 ]; then
+  grep -E "ÉCHEC|error|FAIL|×|AssertionError" .githooks/dernier-controle.txt | head -20
+  echo "Enregistrement refusé : la vérification a échoué (détails : .githooks/dernier-controle.txt)."
+  exit 1
+fi
+echo "Vérification réussie."

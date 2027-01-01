@@ -1,0 +1,85 @@
+{
+  "modele": "Xenova/bge-m3",
+  "revision": "4de13258303883538bd53b696b452bf8099f0858",
+  "taille": 568599071,
+  "empreinte": "e5b42096865cef734247dd8c7a44e35d305b70ba0c3736758065e1cad50f6453",
+  "morceaux": [
+    "modele-1.bin",
+    "modele-2.bin",
+    "modele-3.bin",
+    "modele-4.bin",
+    "modele-5.bin",
+    "modele-6.bin",
+    "modele-7.bin",
+    "modele-8.bin",
+    "modele-9.bin",
+    "modele-10.bin"
+  ],
+  "fichiers": [
+    {
+      "nom": "modele-1.bin",
+      "taille": 62914560,
+      "sha256": "19864ed30ce11d89656336df38502717825af079fa4fd851aac4aa564eef3d1f"
+    },
+    {
+      "nom": "modele-2.bin",
+      "taille": 62914560,
+      "sha256": "fa38ee0e94ee5f6bde27d6b1a1cee9959b718dc32ca2754678eabdf0896f6b9c"
+    },
+    {
+      "nom": "modele-3.bin",
+      "taille": 62914560,
+      "sha256": "bff1d68403c314f58db1f13a27dce7f02f2e4b7209589d8611ed498b981376e2"
+    },
+    {
+      "nom": "modele-4.bin",
+      "taille": 62914560,
+      "sha256": "71894c930056f32f7ed9f03c8b77af864c9df6072d303674728b3fef957a0b01"
+    },
+    {
+      "nom": "modele-5.bin",
+      "taille": 62914560,
+      "sha256": "e7faddf3e9f483a2d86165305c0ab1411e2708f4ef67cf0110a9c90c01473b29"
+    },
+    {
+      "nom": "modele-6.bin",
+      "taille": 62914560,
+      "sha256": "38cc760129ffd5493524d312fceb83d6c842588ed0e3e58c990fe31695c85a61"
+    },
+    {
+      "nom": "modele-7.bin",
+      "taille": 62914560,
+      "sha256": "8b54f10ac5bb9131c9d3d3d2577031c7e11d97c631acf087481a23f1159b99fd"
+    },
+    {
+      "nom": "modele-8.bin",
+      "taille": 62914560,
+      "sha256": "0525146e9abfe552654e9e66bc4073eafd422a86caef0ee9eaa4333fd1a5c5b7"
+    },
+    {
+      "nom": "modele-9.bin",
+      "taille": 62914560,
+      "sha256": "e975a7c43cbc85bbc05fb31e8f57ed0a4a990638286e36a6eee7336e240dc73c"
+    },
+    {
+      "nom": "modele-10.bin",
+      "taille": 2368031,
+      "sha256": "0959c4dd82978b7a1134ddf8b6ad76030dece9ed2ee54144a9f78c006d9e5837"
+    },
+    {
+      "nom": "tokenizer.json",
+      "taille": 17082821,
+      "sha256": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    {
+      "nom": "tokenizer_config.json",
+      "taille": 1173,
+      "sha256": "7e4c1cc848840aeccdd763458c18dd525eb0f795c992e00ebe9c28554e7db2d4"
+    },
+    {
+      "nom": "LICENCE.txt",
+      "taille": 1480,
+      "sha256": "549be9ae949813ee645980735ea5f0a613e60eaded464439d67794c1e1296c42"
+    }
+  ]
+}
